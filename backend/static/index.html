@@ -22,6 +22,10 @@ h2{font-size:1rem;margin:0 0 8px;color:var(--suave)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--borde)}
 canvas{width:100%;height:220px;display:block}
+input,select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto)}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--linea)}
+.suave{color:var(--suave);font-size:.9rem;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -33,6 +37,14 @@ canvas{width:100%;height:220px;display:block}
     <thead><tr><th>Nodo</th><th>Estado</th><th>Última lectura (UTC)</th></tr></thead>
     <tbody id="nodos"></tbody></table></div></div>
   <div class="tarjeta"><h2>Tiempo entre pulsaciones (ms)</h2><canvas id="grafico"></canvas></div>
+  <div class="tarjeta"><h2>Orden manual · impresora</h2>
+    <div class="fila">
+      <input id="token" type="password" placeholder="Token de la API" autocomplete="off">
+      <select id="accion"><option value="imprimir">Imprimir</option><option value="detener">Detener</option></select>
+      <button id="enviar" type="button">Enviar orden</button>
+    </div>
+    <p id="resultado" class="suave"></p>
+  </div>
   <div class="tarjeta"><h2>Últimas lecturas</h2><div class="tabla"><table>
     <thead><tr><th>Hora (UTC)</th><th>Nodo</th><th>Seq</th><th>Pulsaciones</th><th>Intervalo ms</th><th>Caracteres</th></tr></thead>
     <tbody id="lecturas"></tbody></table></div></div>
@@ -113,6 +125,30 @@ function pintar(f) {
 
   grafico(f.lecturas.map(l => l.lecturas.intervalo_ms).filter(v => typeof v === 'number'));
 }
+async function enviarOrden() {
+  const token = $('token').value.trim();
+  const accion = $('accion').value;
+  const r = $('resultado');
+  if (!token) { r.textContent = 'Escribe el token de la API.'; return; }
+  if (!confirm('¿Enviar la orden "' + accion + '" a la impresora?')) return;
+  try {
+    const resp = await fetch('/api/actuador/impresora', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
+      body: JSON.stringify({accion}),
+    });
+    const datos = await resp.json();
+    if (resp.ok) {
+      r.textContent = 'Orden enviada: ' + datos.id + ' (vence ' + datos.expira + ')';
+    } else {
+      r.textContent = 'No se envió: ' + (typeof datos.detail === 'string' ? datos.detail : 'datos inválidos');
+    }
+  } catch (e) {
+    r.textContent = 'Sin conexión con el backend.';
+  }
+}
+$('enviar').addEventListener('click', enviarOrden);
+
 let ultima = null;
 const es = new EventSource('/api/stream');
 es.onmessage = e => { ultima = JSON.parse(e.data); pintar(ultima); };
