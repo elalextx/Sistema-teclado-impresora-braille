@@ -17,6 +17,8 @@ Cuando hay una sugerencia en una palabra, el sistema espera tu decisión:
 
 import difflib
 import subprocess
+import sys
+import threading
 import time
 import unicodedata
 from collections import defaultdict
@@ -328,6 +330,34 @@ def guardar_texto(lineas):
     return ruta
 
 
+CICLO_NUBE = Path(__file__).resolve().parent.parent / "modelo" / "ciclo_nube.py"
+
+
+def revisar_en_nube(ruta):
+    """Revisa el texto guardado con BETO en la nube (o por reglas si falla).
+
+    Corre en un hilo aparte para no congelar el teclado: tarda cerca de un minuto.
+    """
+    try:
+        r = subprocess.run(
+            [sys.executable, str(CICLO_NUBE), str(ruta)],
+            capture_output=True, text=True, timeout=720,
+        )
+    except (subprocess.TimeoutExpired, OSError) as e:
+        print(f"[Error] Revisión en la nube: {e}")
+        hablar("No se pudo revisar el texto")
+        return
+    if "[MODO] nube" in r.stdout:
+        print("[Nube] Revisión con BETO lista")
+        hablar("Revisión en la nube lista")
+    elif "[MODO] local" in r.stdout:
+        print("[Local] Sin nube: revisión por reglas lista")
+        hablar("Revisión local lista")
+    else:
+        print(r.stdout, r.stderr)
+        hablar("No se pudo revisar el texto")
+
+
 # ---------------------------------------------------------------------------
 # Bucle principal
 # ---------------------------------------------------------------------------
@@ -390,6 +420,7 @@ def escuchar_teclado_braille():
                         n = len(lineas_finales)
                         print(f"[Guardado] {n} línea(s) en {ruta}")
                         hablar(f"Texto guardado. {n} línea" + ("" if n == 1 else "s"))
+                        threading.Thread(target=revisar_en_nube, args=(ruta,), daemon=True).start()
                         lineas_finales = []  # el siguiente texto empieza de cero
                     except OSError as e:
                         print(f"[Error] No se pudo guardar el archivo: {e}")
