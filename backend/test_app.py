@@ -100,3 +100,24 @@ def test_decisiones_vacio(cliente):
     r = cliente.get("/api/decisiones")
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_estado_incluye_lider_actuador_y_decision(cliente):
+    modulo.ejecutar(
+        "INSERT INTO cluster (id, lider, ts) VALUES (1, ?, ?)",
+        ("rpi", "2026-12-04T18:00:00Z"),
+    )
+    modulo.ejecutar(
+        "INSERT INTO actuadores (actuador, estado, detalle, ts) VALUES (?,?,?,?)",
+        ("impresora", "libre", "lista", "2026-12-04T18:00:00Z"),
+    )
+    modulo.ejecutar(
+        "INSERT INTO decisiones (ts, accion, motivo, resultado) VALUES (?,?,?,?)",
+        ("2026-12-04T18:00:00Z", "esperar", "sin textos", "sin accion"),
+    )
+    r = cliente.get("/api/estado")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["lider"]["maquina"] == "rpi"
+    assert d["actuadores"][0]["estado"] == "libre"
+    assert d["ultima_decision"]["accion"] == "esperar"

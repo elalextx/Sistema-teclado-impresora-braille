@@ -1,26 +1,33 @@
 """Backend: guarda en SQLite lo que llega por MQTT y lo expone por API REST."""
 import asyncio
+import hmac
 import json
 import os
+import secrets
 import sqlite3
 from contextlib import asynccontextmanager, closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Literal
 
 import paho.mqtt.client as mqtt
-from fastapi import FastAPI, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
+from pydantic import BaseModel, Field
 
 RAIZ = Path(__file__).resolve().parent.parent
 DB = Path(__file__).resolve().parent / "datos.db"
 
-# Variables permitidas y su rango válido (mín, máx). Todo lo demás se rechaza.
 LIMITES = {
     "pulsaciones_total": (0, 10_000_000),
     "intervalo_ms": (0, 86_400_000),
     "caracteres_linea": (0, 10_000),
 }
 ESTADOS_VALIDOS = {"online", "offline"}
+ESTADOS_ACTUADOR = {"libre", "imprimiendo", "detenida", "seguro"}
+ACTUADORES = {"impresora"}
+FORMATO_HORA = "%Y-%m-%dT%H:%M:%SZ"
+PRIORIDAD_MANUAL_MIN = 10
 
 
 def _leer_env():
@@ -62,6 +69,14 @@ def iniciar_db():
                     id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL,
                     accion TEXT NOT NULL, motivo TEXT, resultado TEXT
                 );
+                CREATE TABLE IF NOT EXISTS actuadores (
+                    actuador TEXT PRIMARY KEY, estado TEXT NOT NULL,
+                    detalle TEXT, ts TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS cluster (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    lider TEXT NOT NULL, ts TEXT NOT NULL
+                );
                 """
             )
 
@@ -80,7 +95,7 @@ def consultar(sql, params=()):
 # --- Validación -----------------------------------------------------------
 def _hora_valida(texto):
     try:
-        datetime.strptime(texto, "%Y-%m-%dT%H:%M:%SZ")
+        datetime.strptime(texto, FORMATO_HORA)
         return True
     except (TypeError, ValueError):
         return False
@@ -109,6 +124,20 @@ def validar_telemetria(d, nodo_topico):
             raise ValueError(f"{clave} fuera de rango")
 
 
+def manual_activo_hasta():
+    filas = consultar("SELECT ts FROM ordenes WHERE origen = 'manual' ORDER BY ts DESC LIMIT 1")
+    if not filas:
+        return None
+    try:
+        ts_orden = datetime.strptime(filas[0][0], FORMATO_HORA).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    vence = ts_orden + timedelta(minutes=PRIORIDAD_MANUAL_MIN)
+    if datetime.now(timezone.utc) < vence:
+        return vence.strftime(FORMATO_HORA)
+    return None
+
+
 # --- MQTT -----------------------------------------------------------------
 cliente = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"{EQUIPO}-backend")
 cliente.username_pw_set("backend", os.environ.get("MQTT_PASS_BACKEND", ""))
@@ -126,27 +155,62 @@ def al_conectar(c, userdata, flags, reason_code, properties):
 def al_mensaje(c, userdata, msg):
     global rechazados
     partes = msg.topic.split("/")
-    # micro / eqXX / nodo / <id> / telemetria | estado
-    if len(partes) != 5 or partes[2] != "nodo":
+    if len(partes) < 4 or partes[0] != "micro" or partes[1] != EQUIPO:
         return
-    nodo, tipo = partes[3], partes[4]
+
     try:
         datos = json.loads(msg.payload.decode("utf-8"))
-        ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if tipo == "telemetria":
-            validar_telemetria(datos, nodo)
+        ahora = datetime.now(timezone.utc).strftime(FORMATO_HORA)
+
+        if len(partes) == 5 and partes[2] == "nodo":
+            nodo, tipo = partes[3], partes[4]
+            if tipo == "telemetria":
+                validar_telemetria(datos, nodo)
+                ejecutar(
+                    "INSERT OR IGNORE INTO lecturas (nodo, seq, ts, lecturas) VALUES (?,?,?,?)",
+                    (nodo, datos["seq"], datos["ts"], json.dumps(datos["lecturas"])),
+                )
+            elif tipo == "estado":
+                if not isinstance(datos, dict) or datos.get("estado") not in ESTADOS_VALIDOS:
+                    raise ValueError("estado inválido")
+                ejecutar(
+                    "INSERT INTO estados (nodo, estado, ts) VALUES (?,?,?) "
+                    "ON CONFLICT(nodo) DO UPDATE SET estado=excluded.estado, ts=excluded.ts",
+                    (nodo, datos["estado"], ahora),
+                )
+
+        elif len(partes) == 5 and partes[2] == "actuador" and partes[4] == "estado":
+            actuador = partes[3]
+            if not isinstance(datos, dict) or datos.get("estado") not in ESTADOS_ACTUADOR:
+                raise ValueError("estado de actuador inválido")
+            detalle = str(datos.get("detalle", ""))[:120]
             ejecutar(
-                "INSERT OR IGNORE INTO lecturas (nodo, seq, ts, lecturas) VALUES (?,?,?,?)",
-                (nodo, datos["seq"], datos["ts"], json.dumps(datos["lecturas"])),
+                "INSERT INTO actuadores (actuador, estado, detalle, ts) VALUES (?,?,?,?) "
+                "ON CONFLICT(actuador) DO UPDATE SET estado=excluded.estado, "
+                "detalle=excluded.detalle, ts=excluded.ts",
+                (actuador, datos["estado"], detalle, ahora),
             )
-        elif tipo == "estado":
-            if not isinstance(datos, dict) or datos.get("estado") not in ESTADOS_VALIDOS:
-                raise ValueError("estado inválido")
+
+        elif len(partes) == 4 and partes[2] == "agente" and partes[3] == "decision":
+            if not isinstance(datos, dict) or not isinstance(datos.get("accion"), str):
+                raise ValueError("decisión inválida")
+            ts_dec = datos.get("ts") if _hora_valida(datos.get("ts")) else ahora
             ejecutar(
-                "INSERT INTO estados (nodo, estado, ts) VALUES (?,?,?) "
-                "ON CONFLICT(nodo) DO UPDATE SET estado=excluded.estado, ts=excluded.ts",
-                (nodo, datos["estado"], ahora),
+                "INSERT INTO decisiones (ts, accion, motivo, resultado) VALUES (?,?,?,?)",
+                (ts_dec, datos["accion"], str(datos.get("motivo", "")),
+                 str(datos.get("resultado", "registrada"))),
             )
+
+        elif len(partes) == 4 and partes[2] == "cluster" and partes[3] == "lider":
+            if not isinstance(datos, dict) or not isinstance(datos.get("lider"), str):
+                raise ValueError("latido de líder inválido")
+            ts_lid = datos.get("ts") if _hora_valida(datos.get("ts")) else ahora
+            ejecutar(
+                "INSERT INTO cluster (id, lider, ts) VALUES (1,?,?) "
+                "ON CONFLICT(id) DO UPDATE SET lider=excluded.lider, ts=excluded.ts",
+                (datos["lider"], ts_lid),
+            )
+
     except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as e:
         rechazados += 1
         print(f"[MQTT] Mensaje rechazado en {msg.topic}: {e}")
@@ -210,11 +274,27 @@ def lecturas(
 @app.get("/api/estado")
 def estado():
     ultimas = dict(consultar("SELECT nodo, MAX(ts) FROM lecturas GROUP BY nodo"))
+    fila_lider = consultar("SELECT lider, ts FROM cluster WHERE id = 1")
+    lider = {"maquina": fila_lider[0][0], "ts": fila_lider[0][1]} if fila_lider else None
+    fila_dec = consultar(
+        "SELECT ts, accion, motivo, resultado FROM decisiones ORDER BY id DESC LIMIT 1"
+    )
+    ultima_dec = (
+        {"ts": a, "accion": b, "motivo": c, "resultado": d}
+        for a, b, c, d in fila_dec
+    )
     return {
         "nodos": [
             {"nodo": n, "estado": e, "cambio": t, "ultima_lectura": ultimas.get(n)}
             for n, e, t in consultar("SELECT nodo, estado, ts FROM estados")
-        ]
+        ],
+        "lider": lider,
+        "actuadores": [
+            {"actuador": a, "estado": e, "detalle": d, "ts": t}
+            for a, e, d, t in consultar("SELECT actuador, estado, detalle, ts FROM actuadores")
+        ],
+        "ultima_decision": next(ultima_dec, None),
+        "manual_activo_hasta": manual_activo_hasta(),
     }
 
 
@@ -229,7 +309,12 @@ def _ultimas_lecturas(limite=60):
 
 
 def _foto():
-    return {"salud": salud(), "estado": estado(), "lecturas": _ultimas_lecturas()}
+    return {
+        "salud": salud(),
+        "estado": estado(),
+        "lecturas": _ultimas_lecturas(),
+        "decisiones": decisiones(10),
+    }
 
 
 @app.get("/api/stream")
@@ -250,19 +335,6 @@ async def stream():
 @app.get("/", include_in_schema=False)
 def inicio():
     return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
-
-
-# --- Orden manual y decisiones --------------------------------------------
-import hmac
-import secrets
-from datetime import timedelta
-from typing import Literal
-
-from fastapi import Depends, Header, HTTPException
-from pydantic import BaseModel, Field
-
-ACTUADORES = {"impresora"}
-FORMATO_HORA = "%Y-%m-%dT%H:%M:%SZ"
 
 
 class OrdenManual(BaseModel):
