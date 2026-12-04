@@ -1,5 +1,8 @@
-fastapi
-uvicorn
-paho-mqtt
-httpx
-pytest
+fastapi==0.165.1
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.55.0
+paho-mqtt==2.2.0
+httpx==0.29.0
+pytest==9.2.0
+opentelemetry-api==1.45.3
