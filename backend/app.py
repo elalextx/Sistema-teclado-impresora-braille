@@ -1,4 +1,5 @@
 """Backend: guarda en SQLite lo que llega por MQTT y lo expone por API REST."""
+import asyncio
 import json
 import os
 import sqlite3
@@ -8,6 +9,7 @@ from pathlib import Path
 
 import paho.mqtt.client as mqtt
 from fastapi import FastAPI, Query
+from fastapi.responses import FileResponse, StreamingResponse
 
 RAIZ = Path(__file__).resolve().parent.parent
 DB = Path(__file__).resolve().parent / "datos.db"
@@ -206,3 +208,37 @@ def estado():
             for n, e, t in consultar("SELECT nodo, estado, ts FROM estados")
         ]
     }
+
+
+def _ultimas_lecturas(limite=60):
+    filas = consultar(
+        "SELECT nodo, seq, ts, lecturas FROM lecturas ORDER BY id DESC LIMIT ?", (limite,)
+    )
+    return [
+        {"nodo": n, "seq": s, "ts": t, "lecturas": json.loads(l)}
+        for n, s, t, l in reversed(filas)
+    ]
+
+
+def _foto():
+    return {"salud": salud(), "estado": estado(), "lecturas": _ultimas_lecturas()}
+
+
+@app.get("/api/stream")
+async def stream():
+    """Datos en tiempo real (Server-Sent Events): una foto del sistema por segundo."""
+
+    async def generador():
+        while True:
+            foto = await asyncio.to_thread(_foto)
+            yield f"data: {json.dumps(foto)}\n\n"
+            await asyncio.sleep(1)
+
+    return StreamingResponse(
+        generador(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
+    )
+
+
+@app.get("/", include_in_schema=False)
+def inicio():
+    return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
