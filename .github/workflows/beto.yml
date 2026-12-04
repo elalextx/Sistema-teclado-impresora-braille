@@ -28,11 +28,26 @@ jobs:
       - name: Guardar BETO en caché
         uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
+          path: ~/.cache/huggingface/hub/models--dccuchile--bert-base-spanish-wwm-cased
           key: beto-v1
 
+      - name: Descargar texto desde Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_LECTURA }}
+        run: |
+          python - << 'PY'
+          import shutil
+          from huggingface_hub import hf_hub_download
+          ruta = hf_hub_download(
+              repo_id="elAlexTx/braille-texto",
+              repo_type="dataset",
+              filename="entrada/texto.txt",
+          )
+          shutil.copy(ruta, "texto.txt")
+          PY
+
       - name: Corregir texto con BETO
-        run: python modelo/corregir_beto.py modelo/ejemplo_entrada.txt resultado.json
+        run: python modelo/corregir_beto.py texto.txt resultado.json
 
       - uses: actions/upload-artifact@v6
         with:
