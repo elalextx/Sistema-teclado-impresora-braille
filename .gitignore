@@ -235,3 +235,4 @@ __pycache__/
 *.db
 broker/passwd
 broker/data/
+puente/cola_mqtt.jsonl
