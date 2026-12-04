@@ -27,9 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 import serial
-import torch
 from spellchecker import SpellChecker
-from transformers import AutoModelForMaskedLM, AutoTokenizer
 
 from mqtt_puente import PuenteMQTT
 
@@ -143,6 +141,9 @@ class CorrectorTransformer:
     """Modelo Transformer (BETO) que evalúa y corrige palabras según su contexto."""
 
     def __init__(self, nombre_modelo=MODELO_TRANSFORMER):
+        import torch
+        from transformers import AutoModelForMaskedLM, AutoTokenizer
+        self._torch = torch
         print(f"Cargando modelo Transformer '{nombre_modelo}'...")
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.tokenizer = AutoTokenizer.from_pretrained(nombre_modelo)
@@ -207,7 +208,7 @@ class CorrectorTransformer:
 
         mask_idx = mask_positions[0].item()
 
-        with torch.no_grad():
+        with self._torch.no_grad():
             outputs = self.model(**inputs)
             logits = outputs.logits[0, mask_idx]
             log_probs = torch.log_softmax(logits, dim=-1)
