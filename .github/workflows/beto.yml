@@ -1,0 +1,40 @@
+name: BETO en la nube
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "modelo/**"
+      - "puente/teclado_braille.py"
+      - ".github/workflows/beto.yml"
+
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: puente/requirements.txt
+
+      - name: Instalar dependencias
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r puente/requirements.txt
+
+      - name: Guardar BETO en caché
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: beto-v1
+
+      - name: Corregir texto con BETO
+        run: python modelo/corregir_beto.py modelo/ejemplo_entrada.txt resultado.json
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: resultado-beto
+          path: resultado.json
