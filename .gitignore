@@ -224,3 +224,12 @@ __marimo__/
 
 # Created texts
 texto_braille_*.txt
+.env
+*.key
+*.pem
+id_ed25519
+id_rsa
+rclone.conf
+__pycache__/
+.venv/
+*.db
