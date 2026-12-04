@@ -259,13 +259,72 @@ class CorrectorTransformer:
         return mejor_palabra
 
 
+class CorrectorNube:
+    """Corrige línea por línea en la nube (LanguageTool) sin cargar IA en la Raspberry Pi.
+
+    Si no hay internet, usa pyspellchecker como respaldo local liviano.
+    """
+
+    URL_API = "https://api.languagetool.org/v2/check"
+
+    def __init__(self):
+        self.spell = SpellChecker(language="es")
+        print("Corrector en la nube activo (Enter -> API LanguageTool; respaldo offline -> pyspellchecker).")
+
+    def sugerir_linea(self, palabras):
+        import urllib.parse
+        import urllib.request
+
+        texto = " ".join(palabras)
+        sugerencias = {}
+        spans = []
+        pos = 0
+        for p in palabras:
+            spans.append((pos, pos + len(p)))
+            pos += len(p) + 1
+
+        try:
+            datos = urllib.parse.urlencode({"text": texto, "language": "es"}).encode("utf-8")
+            req = urllib.request.Request(
+                self.URL_API,
+                data=datos,
+                headers={"User-Agent": "SistemaBrailleUNAB/1.0"},
+            )
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                resultado = json.loads(resp.read().decode("utf-8"))
+
+            for m in resultado.get("matches", []):
+                if m.get("rule", {}).get("id") == "UPPERCASE_SENTENCE_START":
+                    continue
+                offset = m.get("offset", -1)
+                length = m.get("length", 0)
+                repls = m.get("replacements", [])
+                if not repls:
+                    continue
+                for i, (ini, fin) in enumerate(spans):
+                    if offset == ini and length == (fin - ini) and i not in sugerencias:
+                        orig = palabras[i].lower()
+                        for r in repls:
+                            cand = r.get("value", "").strip().lower()
+                            if cand and cand != orig:
+                                sugerencias[i] = cand
+                                break
+                        break
+            print("  [Nube] Línea revisada vía LanguageTool")
+            return sugerencias
+        except Exception as e:
+            print(f"  [Respaldo local] Sin acceso a la nube ({e}); usando pyspellchecker")
+            for i, p in enumerate(palabras):
+                low = p.lower()
+                if low not in self.spell:
+                    cand = self.spell.correction(low)
+                    if cand and cand.lower() != low:
+                        sugerencias[i] = cand.lower()
+            return sugerencias
+
+
 def crear_corrector():
-    try:
-        return CorrectorTransformer()
-    except Exception as e:
-        print(f"[Aviso] No se pudo cargar el modelo Transformer: {e}")
-        print("El teclado funcionará sin corrección ML.")
-        return None
+    return CorrectorNube()
 
 
 # ---------------------------------------------------------------------------
@@ -319,15 +378,25 @@ def revisar_linea(arduino, corrector, original):
     palabras = original.split()
     hubo_sugerencias = False
 
-    for i in range(len(palabras)):
-        palabra_actual = palabras[i]
-        candidatos = corrector.generar_candidatos(palabra_actual)
-        sugerencia = corrector.puntuar_en_contexto(palabras, i, candidatos)
+    if hasattr(corrector, "sugerir_linea"):
+        sugerencias = corrector.sugerir_linea(palabras)
+        for i in range(len(palabras)):
+            palabra_actual = palabras[i]
+            sugerencia = sugerencias.get(i, palabra_actual.lower())
+            if sugerencia != palabra_actual.lower():
+                hubo_sugerencias = True
+                eleccion = decidir_correccion_palabra(arduino, palabra_actual, sugerencia)
+                palabras[i] = eleccion
+    else:
+        for i in range(len(palabras)):
+            palabra_actual = palabras[i]
+            candidatos = corrector.generar_candidatos(palabra_actual)
+            sugerencia = corrector.puntuar_en_contexto(palabras, i, candidatos)
 
-        if sugerencia != palabra_actual.lower():
-            hubo_sugerencias = True
-            eleccion = decidir_correccion_palabra(arduino, palabra_actual, sugerencia)
-            palabras[i] = eleccion
+            if sugerencia != palabra_actual.lower():
+                hubo_sugerencias = True
+                eleccion = decidir_correccion_palabra(arduino, palabra_actual, sugerencia)
+                palabras[i] = eleccion
 
     final = " ".join(palabras)
     if not hubo_sugerencias:
