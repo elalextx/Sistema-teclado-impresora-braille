@@ -56,16 +56,14 @@ def ciclo_nube(texto):
 
 
 def corregir_local(texto):
-    """Respaldo: corrección ortográfica simple, sin internet."""
-    from spellchecker import SpellChecker
+    """Respaldo: solo arregla tildes y la h inicial, sin tocar palabras válidas."""
+    sys.path.insert(0, str(RAIZ / "modelo"))
+    from corrector_local import corregir_linea
 
-    spell = SpellChecker(language="es")
     print("[LOCAL] Modo reglas: corrector local sin nube")
     for linea in Path(texto).read_text(encoding="utf-8").splitlines():
-        if not linea.strip():
-            continue
-        corregidas = [spell.correction(p) or p for p in linea.split()]
-        print(f"  {linea}  ->  {' '.join(corregidas)}")
+        if linea.strip():
+            print(f"  {linea}  ->  {corregir_linea(linea)}")
 
 
 def main():
