@@ -1,0 +1,16 @@
+# nodo: publica telemetría y estado, lee las órdenes de su actuador
+user nodo
+topic write micro/eq07/nodo/+/telemetria
+topic write micro/eq07/nodo/+/estado
+topic read micro/eq07/actuador/+/cmd
+topic write micro/eq07/actuador/+/estado
+
+# backend: lee todo y publica órdenes manuales
+user backend
+topic read micro/eq07/#
+topic write micro/eq07/actuador/+/cmd
+
+# agente: solo publica en cmd y en decision
+user agente
+topic write micro/eq07/actuador/+/cmd
+topic write micro/eq07/agente/decision

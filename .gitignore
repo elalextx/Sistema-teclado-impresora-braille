@@ -233,3 +233,5 @@ rclone.conf
 __pycache__/
 .venv/
 *.db
+broker/passwd
+broker/data/
