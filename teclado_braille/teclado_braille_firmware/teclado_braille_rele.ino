@@ -1,14 +1,8 @@
 const int numBotones = 9;
 const int pinesBotones[numBotones] = {2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-const int PIN_RELE = 11;                  // IN del módulo relé (opcional)
-const bool SONIDO = true;                 // false = sin clic
-const unsigned long CLIC_MS = 40;
-const unsigned long SOLTADO_MS = 30;      // antirrebote: tiempo suelto para cerrar el acorde
-
-unsigned int acorde = 0;                  // botones presionados en algún momento
-unsigned long inicio = 0;
-unsigned long ultimoContacto = 0;
+const int PIN_RELE = 11;     // IN del módulo relé (D2-D10 ya los usan los botones)
+const bool SONIDO = true;    // false = sin clic (sirve para comparar pruebas)
 
 void setup() {
   Serial.begin(9600);
@@ -19,35 +13,44 @@ void setup() {
   pinMode(PIN_RELE, OUTPUT);
 }
 
-unsigned int leerBotones() {
-  unsigned int estado = 0;
-  for (int i = 0; i < numBotones; i++) {
-    if (digitalRead(pinesBotones[i]) == LOW) estado |= (1u << i);
-  }
-  return estado;
-}
-
 void loop() {
-  unsigned int estado = leerBotones();
-  unsigned long ahora = millis();
+  bool algunBoton = false;
 
-  if (estado) {
-    if (!acorde) {
-      inicio = ahora;
-      if (SONIDO) digitalWrite(PIN_RELE, HIGH);
+  for (int i = 0; i < numBotones; i++) {
+    if (digitalRead(pinesBotones[i]) == LOW) {
+      algunBoton = true;
+      break;
     }
-    acorde |= estado;                     // se acumula hasta soltar todo
-    ultimoContacto = ahora;
-  } else if (acorde && ahora - ultimoContacto >= SOLTADO_MS) {
-    if (ultimoContacto - inicio >= 10) {  // ignora chispazos
-      for (int i = 0; i < numBotones; i++) {
-        Serial.print((acorde >> i) & 1u ? '1' : '0');
-      }
-      Serial.println();
-    }
-    acorde = 0;
   }
 
-  if (ahora - inicio >= CLIC_MS) digitalWrite(PIN_RELE, LOW);
-  delay(2);
+  if (algunBoton) {
+    if (SONIDO) digitalWrite(PIN_RELE, HIGH);   // clac al detectar la pulsación
+    delay(50); // Antirrebote y ventana del acorde
+    if (SONIDO) digitalWrite(PIN_RELE, LOW);
+
+    String estadoBraille = "";
+    // Leemos del pin 2 al 10 en orden estricto
+    for (int i = 0; i < numBotones; i++) {
+      if (digitalRead(pinesBotones[i]) == LOW) {
+        estadoBraille += "1";
+      } else {
+        estadoBraille += "0";
+      }
+    }
+
+    Serial.println(estadoBraille);
+
+    // Esperar a que se suelten todos los botones
+    while (true) {
+      bool liberados = true;
+      for (int i = 0; i < numBotones; i++) {
+        if (digitalRead(pinesBotones[i]) == LOW) {
+          liberados = false;
+        }
+      }
+      if (liberados) break;
+      delay(20);
+    }
+    delay(100);
+  }
 }
