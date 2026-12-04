@@ -16,6 +16,7 @@ Cuando hay una sugerencia en una palabra, el sistema espera tu decisión:
 """
 
 import difflib
+import json
 import subprocess
 import sys
 import threading
@@ -100,6 +101,19 @@ TABLA_BRAILLE[patron(6)] = "FINALIZAR"  # solo el punto 6 (pin 7) = "000001000"
 # ---------------------------------------------------------------------------
 # Voz
 # ---------------------------------------------------------------------------
+
+def extraer_patron(linea):
+    """Acepta tanto una cadena de 9 bits como JSON {"nodo":"n1","patron":"..."}."""
+    if linea.startswith("{"):
+        try:
+            datos = json.loads(linea)
+            p = str(datos.get("patron", ""))
+            return p if len(p) == 9 and set(p) <= {"0", "1"} else ""
+        except json.JSONDecodeError:
+            return ""
+    return linea if len(linea) == 9 and set(linea) <= {"0", "1"} else ""
+
+
 def hablar(texto):
     """Dice el texto en voz alta con espeak-ng (voz en español)."""
     try:
@@ -274,8 +288,8 @@ def decidir_correccion_palabra(arduino, palabra_orig, palabra_sug):
     arduino.reset_input_buffer()
 
     while True:
-        linea = arduino.readline().decode("utf-8", errors="ignore").strip()
-        if len(linea) != 9:
+        linea = extraer_patron(arduino.readline().decode("utf-8", errors="ignore").strip())
+        if not linea:
             continue
 
         accion = TABLA_BRAILLE.get(linea)
@@ -383,8 +397,8 @@ def escuchar_teclado_braille():
         lineas_finales = []  # líneas ya decididas (aceptadas o conservadas)
 
         while True:
-            linea = arduino.readline().decode("utf-8", errors="ignore").strip()
-            if len(linea) != 9:
+            linea = extraer_patron(arduino.readline().decode("utf-8", errors="ignore").strip())
+            if not linea:
                 continue
 
             accion = TABLA_BRAILLE.get(linea)

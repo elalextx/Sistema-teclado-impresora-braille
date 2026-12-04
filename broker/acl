@@ -1,9 +1,10 @@
-# nodo: publica telemetría y estado, lee las órdenes de su actuador
+# nodo: publica telemetría y estado, lee las órdenes de su actuador y el latido del líder
 user nodo
 topic write micro/eq07/nodo/+/telemetria
 topic write micro/eq07/nodo/+/estado
 topic read micro/eq07/actuador/+/cmd
 topic write micro/eq07/actuador/+/estado
+topic read micro/eq07/cluster/lider
 
 # backend: lee todo y publica órdenes manuales
 user backend
@@ -14,3 +15,7 @@ topic write micro/eq07/actuador/+/cmd
 user agente
 topic write micro/eq07/actuador/+/cmd
 topic write micro/eq07/agente/decision
+
+# lider: publica y lee el latido del clúster
+user lider
+topic readwrite micro/eq07/cluster/lider
