@@ -54,6 +54,14 @@ def iniciar_db():
                 CREATE TABLE IF NOT EXISTS estados (
                     nodo TEXT PRIMARY KEY, estado TEXT NOT NULL, ts TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS ordenes (
+                    id TEXT PRIMARY KEY, ts TEXT NOT NULL, actuador TEXT NOT NULL,
+                    accion TEXT NOT NULL, origen TEXT NOT NULL, motivo TEXT, expira TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS decisiones (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL,
+                    accion TEXT NOT NULL, motivo TEXT, resultado TEXT
+                );
                 """
             )
 
@@ -242,3 +250,74 @@ async def stream():
 @app.get("/", include_in_schema=False)
 def inicio():
     return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
+
+
+# --- Orden manual y decisiones --------------------------------------------
+import hmac
+import secrets
+from datetime import timedelta
+from typing import Literal
+
+from fastapi import Depends, Header, HTTPException
+from pydantic import BaseModel, Field
+
+ACTUADORES = {"impresora"}
+FORMATO_HORA = "%Y-%m-%dT%H:%M:%SZ"
+
+
+class OrdenManual(BaseModel):
+    accion: Literal["imprimir", "detener"]
+    archivo: str | None = Field(
+        None, max_length=80, pattern=r"^texto_braille_[0-9_]+(_corregido)?\.txt$"
+    )
+
+
+def exigir_token(authorization: str | None = Header(None)):
+    esperado = os.environ.get("API_TOKEN", "")
+    if not esperado:
+        raise HTTPException(status_code=503, detail="API_TOKEN no configurado")
+    dado = (authorization or "").removeprefix("Bearer ").strip()
+    if not hmac.compare_digest(dado.encode(), esperado.encode()):
+        raise HTTPException(status_code=401, detail="token inválido")
+
+
+@app.post("/api/actuador/{nombre}", dependencies=[Depends(exigir_token)])
+def orden_manual(nombre: str, orden: OrdenManual):
+    if nombre not in ACTUADORES:
+        raise HTTPException(status_code=404, detail="actuador desconocido")
+    if not cliente.is_connected():
+        raise HTTPException(status_code=503, detail="broker desconectado")
+
+    ahora = datetime.now(timezone.utc)
+    id_orden = f"{EQUIPO}-{ahora.strftime('%Y%m%dT%H%M%S')}-{secrets.token_hex(2)}"
+    expira = (ahora + timedelta(seconds=60)).strftime(FORMATO_HORA)
+    mensaje = {
+        "id": id_orden,
+        "actuador": nombre,
+        "accion": orden.accion,
+        "origen": "manual",
+        "motivo": "orden manual desde el panel",
+        "expira": expira,
+    }
+    if orden.archivo:
+        mensaje["archivo"] = orden.archivo
+
+    info = cliente.publish(f"micro/{EQUIPO}/actuador/{nombre}/cmd", json.dumps(mensaje), qos=1)
+    if info.rc != mqtt.MQTT_ERR_SUCCESS:
+        raise HTTPException(status_code=503, detail="no se pudo publicar la orden")
+
+    ejecutar(
+        "INSERT INTO ordenes (id, ts, actuador, accion, origen, motivo, expira) VALUES (?,?,?,?,?,?,?)",
+        (id_orden, ahora.strftime(FORMATO_HORA), nombre, orden.accion, "manual",
+         mensaje["motivo"], expira),
+    )
+    return {"id": id_orden, "expira": expira}
+
+
+@app.get("/api/decisiones")
+def decisiones(limite: int = Query(20, ge=1, le=200)):
+    filas = consultar(
+        "SELECT ts, accion, motivo, resultado FROM decisiones ORDER BY id DESC LIMIT ?",
+        (limite,),
+    )
+    return [{"ts": a, "accion": b, "motivo": c, "resultado": d} for a, b, c, d in filas]

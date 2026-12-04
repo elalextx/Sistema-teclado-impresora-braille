@@ -62,3 +62,41 @@ def test_validacion_de_telemetria():
     otro_nodo = {**bueno, "nodo": "n2"}
     with pytest.raises(ValueError):
         modulo.validar_telemetria(otro_nodo, "n1")
+
+
+# --- orden manual y decisiones ---
+@pytest.fixture
+def con_token(monkeypatch):
+    monkeypatch.setenv("API_TOKEN", "secreto-de-prueba")
+    monkeypatch.setattr(modulo.cliente, "is_connected", lambda: False)
+    return {"Authorization": "Bearer secreto-de-prueba"}
+
+
+def test_orden_sin_token_se_rechaza(cliente, con_token):
+    r = cliente.post("/api/actuador/impresora", json={"accion": "imprimir"})
+    assert r.status_code == 401
+
+
+def test_orden_con_token_incorrecto(cliente, con_token):
+    r = cliente.post(
+        "/api/actuador/impresora",
+        json={"accion": "imprimir"},
+        headers={"Authorization": "Bearer otro"},
+    )
+    assert r.status_code == 401
+
+
+def test_orden_valida_sin_broker_da_503(cliente, con_token):
+    r = cliente.post("/api/actuador/impresora", json={"accion": "imprimir"}, headers=con_token)
+    assert r.status_code == 503
+
+
+def test_orden_con_accion_invalida(cliente, con_token):
+    r = cliente.post("/api/actuador/impresora", json={"accion": "explotar"}, headers=con_token)
+    assert r.status_code == 422
+
+
+def test_decisiones_vacio(cliente):
+    r = cliente.get("/api/decisiones")
+    assert r.status_code == 200
+    assert r.json() == []
