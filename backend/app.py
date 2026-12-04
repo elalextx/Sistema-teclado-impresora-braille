@@ -334,7 +334,7 @@ async def stream():
 
 @app.get("/", include_in_schema=False)
 def inicio():
-    return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
+    return FileResponse(RAIZ / "frontend" / "index.html")
 
 
 class OrdenManual(BaseModel):

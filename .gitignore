@@ -240,3 +240,4 @@ puente/cola_mqtt.jsonl
 modelo/ejemplo_resultado.json
 agente/memoria.jsonl
 agente/decision.json
+agente/informes/

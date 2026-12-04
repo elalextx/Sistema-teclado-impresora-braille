@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teclado Braille · panel</title>
 <style>
-:root{--fondo:#f6f7f9;--tarjeta:#fff;--texto:#1d2330;--suave:#5b6577;--borde:#dde1e8;--ok:#1a7f4b;--mal:#b42318;--aviso:#fdecea;--linea:#2b5fd9}
-@media (prefers-color-scheme:dark){:root{--fondo:#12151c;--tarjeta:#1b202b;--texto:#e8ebf2;--suave:#9aa4b8;--borde:#2c3445;--ok:#4cc38a;--mal:#ff7b72;--aviso:#3a1d1b;--linea:#7aa2ff}}
+:root{--fondo:#f6f7f9;--tarjeta:#fff;--texto:#1d2330;--suave:#5b6577;--borde:#dde1e8;--ok:#1a7f4b;--mal:#b42318;--aviso:#fdecea;--warn:#9a6700;--linea:#2b5fd9}
+@media (prefers-color-scheme:dark){:root{--fondo:#12151c;--tarjeta:#1b202b;--texto:#e8ebf2;--suave:#9aa4b8;--borde:#2c3445;--ok:#4cc38a;--mal:#ff7b72;--aviso:#3a1d1b;--warn:#e3b341;--linea:#7aa2ff}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
 main{max-width:960px;margin:0 auto;padding:16px}
@@ -15,9 +15,9 @@ h2{font-size:1rem;margin:0 0 8px;color:var(--suave)}
 .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:14px;margin-bottom:12px}
 .aviso{background:var(--aviso);color:var(--mal);border:1px solid var(--mal);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
 .oculto{display:none}
-.fila{display:flex;gap:8px;flex-wrap:wrap}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{padding:2px 10px;border-radius:999px;border:1px solid var(--borde);font-size:.85rem}
-.ok{color:var(--ok)}.mal{color:var(--mal)}
+.ok{color:var(--ok)}.mal{color:var(--mal)}.warn{color:var(--warn)}
 .tabla{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--borde)}
@@ -32,12 +32,36 @@ button:hover{border-color:var(--linea)}
 <main>
   <h1>Teclado Braille · panel</h1>
   <div id="aviso" class="aviso oculto"></div>
-  <div class="tarjeta"><h2>Sistema</h2><div class="fila" id="chips"></div></div>
-  <div class="tarjeta"><h2>Nodos</h2><div class="tabla"><table>
-    <thead><tr><th>Nodo</th><th>Estado</th><th>Última lectura (UTC)</th></tr></thead>
-    <tbody id="nodos"></tbody></table></div></div>
-  <div class="tarjeta"><h2>Tiempo entre pulsaciones (ms)</h2><canvas id="grafico"></canvas></div>
-  <div class="tarjeta"><h2>Orden manual · impresora</h2>
+
+  <div class="tarjeta">
+    <h2>Sistema y clúster</h2>
+    <div class="fila" id="chips"></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Nodos y actuador</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Componente</th><th>Estado</th><th>Última actividad / detalle (UTC)</th></tr></thead>
+      <tbody id="nodos"></tbody>
+    </table></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Última decisión del agente</h2>
+    <p id="ultima-decision" class="suave">Sin decisiones registradas todavía.</p>
+    <div class="tabla" style="margin-top:8px"><table>
+      <thead><tr><th>Hora (UTC)</th><th>Acción</th><th>Motivo</th><th>Resultado</th></tr></thead>
+      <tbody id="decisiones"></tbody>
+    </table></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Tiempo entre pulsaciones (ms)</h2>
+    <canvas id="grafico"></canvas>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Orden manual · impresora (manda 10 min sobre el agente)</h2>
     <div class="fila">
       <input id="token" type="password" placeholder="Token de la API" autocomplete="off">
       <select id="accion"><option value="imprimir">Imprimir</option><option value="detener">Detener</option></select>
@@ -45,9 +69,14 @@ button:hover{border-color:var(--linea)}
     </div>
     <p id="resultado" class="suave"></p>
   </div>
-  <div class="tarjeta"><h2>Últimas lecturas</h2><div class="tabla"><table>
-    <thead><tr><th>Hora (UTC)</th><th>Nodo</th><th>Seq</th><th>Pulsaciones</th><th>Intervalo ms</th><th>Caracteres</th></tr></thead>
-    <tbody id="lecturas"></tbody></table></div></div>
+
+  <div class="tarjeta">
+    <h2>Últimas lecturas</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Hora (UTC)</th><th>Nodo</th><th>Seq</th><th>Pulsaciones</th><th>Intervalo ms</th><th>Caracteres</th></tr></thead>
+      <tbody id="lecturas"></tbody>
+    </table></div>
+  </div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -57,9 +86,9 @@ function celda(fila, texto, clase) {
   if (clase) td.className = clase;
   fila.appendChild(td);
 }
-function chip(texto, bueno) {
+function chip(texto, clase) {
   const s = document.createElement('span');
-  s.className = 'chip ' + (bueno ? 'ok' : 'mal');
+  s.className = 'chip ' + clase;
   s.textContent = texto;
   return s;
 }
@@ -93,24 +122,57 @@ function pintar(f) {
   const avisos = [];
   if (f.salud.broker !== 'conectado') avisos.push('Broker caído');
   if (f.salud.base !== 'ok') avisos.push('Base de datos con error');
-  f.estado.nodos.forEach(n => { if (n.estado !== 'online') avisos.push('Nodo ' + n.nodo + ' caído'); });
-  const a = $('aviso');
-  a.classList.toggle('oculto', avisos.length === 0);
-  a.textContent = 'Sistema degradado: ' + avisos.join(' · ');
+  (f.estado.nodos || []).forEach(n => {
+    if (n.estado !== 'online') avisos.push('Nodo ' + n.nodo + ' caído');
+  });
+  (f.estado.actuadores || []).forEach(a => {
+    if (a.estado === 'seguro') avisos.push('Actuador ' + a.actuador + ' en MODO SEGURO');
+  });
 
-  $('chips').replaceChildren(
-    chip('Backend ' + f.salud.backend, f.salud.backend === 'ok'),
-    chip('Broker ' + f.salud.broker, f.salud.broker === 'conectado'),
-    chip('Base ' + f.salud.base, f.salud.base === 'ok'),
-    chip('Rechazados ' + f.salud.mensajes_rechazados, true));
+  const av = $('aviso');
+  av.classList.toggle('oculto', avisos.length === 0);
+  av.textContent = 'Sistema degradado: ' + avisos.join(' · ');
+
+  const liderTxt = f.estado.lider ? ('Líder: ' + f.estado.lider.maquina) : 'Sin líder';
+  const chips = [
+    chip('Backend ' + f.salud.backend, f.salud.backend === 'ok' ? 'ok' : 'mal'),
+    chip('Broker ' + f.salud.broker, f.salud.broker === 'conectado' ? 'ok' : 'mal'),
+    chip('Base ' + f.salud.base, f.salud.base === 'ok' ? 'ok' : 'mal'),
+    chip(liderTxt, f.estado.lider ? 'ok' : 'warn'),
+    chip('Rechazados ' + f.salud.mensajes_rechazados, 'ok'),
+  ];
+  if (f.estado.manual_activo_hasta) {
+    chips.push(chip('Manual activo hasta ' + f.estado.manual_activo_hasta, 'warn'));
+  }
+  $('chips').replaceChildren(...chips);
 
   const nodos = $('nodos'); nodos.replaceChildren();
-  f.estado.nodos.forEach(n => {
+  (f.estado.nodos || []).forEach(n => {
     const tr = document.createElement('tr');
-    celda(tr, n.nodo);
+    celda(tr, 'Nodo ' + n.nodo);
     celda(tr, n.estado, n.estado === 'online' ? 'ok' : 'mal');
-    celda(tr, n.ultima_lectura || '—');
+    celda(tr, n.ultima_lectura || n.cambio || '—');
     nodos.appendChild(tr);
+  });
+  (f.estado.actuadores || []).forEach(a => {
+    const tr = document.createElement('tr');
+    celda(tr, 'Actuador ' + a.actuador);
+    const cls = a.estado === 'seguro' ? 'mal' : (a.estado === 'imprimiendo' ? 'warn' : 'ok');
+    celda(tr, a.estado, cls);
+    celda(tr, (a.detalle ? a.detalle + ' · ' : '') + (a.ts || ''));
+    nodos.appendChild(tr);
+  });
+
+  const ud = f.estado.ultima_decision;
+  $('ultima-decision').textContent = ud
+    ? `${ud.ts} — ${ud.accion.toUpperCase()} (${ud.resultado}): ${ud.motivo}`
+    : 'Sin decisiones registradas todavía.';
+
+  const tdec = $('decisiones'); tdec.replaceChildren();
+  (f.decisiones || []).forEach(d => {
+    const tr = document.createElement('tr');
+    celda(tr, d.ts); celda(tr, d.accion); celda(tr, d.motivo || '—'); celda(tr, d.resultado || '—');
+    tdec.appendChild(tr);
   });
 
   const tb = $('lecturas'); tb.replaceChildren();

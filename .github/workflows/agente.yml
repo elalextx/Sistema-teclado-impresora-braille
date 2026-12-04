@@ -1,0 +1,32 @@
+name: Agente en la nube
+
+on:
+  workflow_dispatch:
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias mínimas
+        run: pip install huggingface_hub
+
+      - name: Ejecutar agente (reglas + sincronización Drive)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_LECTURA }}
+          DRIVE_WEBHOOK_URL: ${{ secrets.DRIVE_WEBHOOK_URL }}
+          DRIVE_WEBHOOK_KEY: ${{ secrets.DRIVE_WEBHOOK_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python agente/agente.py --desde-hf
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: decision-agente
+          path: |
+            agente/decision.json
+            agente/informes/
