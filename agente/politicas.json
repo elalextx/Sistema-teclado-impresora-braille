@@ -1,0 +1,10 @@
+{
+  "actuador": "impresora",
+  "acciones_permitidas": ["imprimir", "detener", "esperar"],
+  "limites": {
+    "acciones_por_hora": 6,
+    "minutos_entre_acciones": 2,
+    "alertas_por_hora": 4
+  },
+  "expira_s": 60
+}

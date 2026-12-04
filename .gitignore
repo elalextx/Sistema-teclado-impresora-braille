@@ -238,3 +238,5 @@ broker/data/
 puente/cola_mqtt.jsonl
 .vscode/
 modelo/ejemplo_resultado.json
+agente/memoria.jsonl
+agente/decision.json
