@@ -208,7 +208,7 @@ class CorrectorTransformer:
 
         mask_idx = mask_positions[0].item()
 
-        with self._self._torch.no_grad():
+        with self._torch.no_grad():
             outputs = self.model(**inputs)
             logits = outputs.logits[0, mask_idx]
             log_probs = self._torch.log_softmax(logits, dim=-1)
