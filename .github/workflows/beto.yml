@@ -49,6 +49,21 @@ jobs:
       - name: Corregir texto con BETO
         run: python modelo/corregir_beto.py texto.txt resultado.json
 
+      - name: Publicar resultado en Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_ESCRITURA_ACTIONS }}
+        run: |
+          python - << 'PY'
+          from huggingface_hub import HfApi
+          HfApi().upload_file(
+              path_or_fileobj="resultado.json",
+              path_in_repo="salida/resultado.json",
+              repo_id="elAlexTx/braille-texto",
+              repo_type="dataset",
+              commit_message="Resultado de BETO desde GitHub Actions",
+          )
+          PY
+
       - uses: actions/upload-artifact@v6
         with:
           name: resultado-beto
