@@ -30,6 +30,8 @@ import torch
 from spellchecker import SpellChecker
 from transformers import AutoModelForMaskedLM, AutoTokenizer
 
+from mqtt_puente import PuenteMQTT
+
 # En Linux suele ser /dev/ttyUSB0 o /dev/ttyACM0
 PUERTO_SERIAL = "/dev/ttyUSB0"
 BAUDIOS = 9600
@@ -364,6 +366,10 @@ def revisar_en_nube(ruta):
 def escuchar_teclado_braille():
     corrector = crear_corrector()
     arduino = None
+    puente_mqtt = PuenteMQTT("n1")
+    puente_mqtt.iniciar()
+    pulsaciones = 0
+    t_anterior = time.monotonic()
 
     try:
         print(f"Conectando al Arduino en {PUERTO_SERIAL}...")
@@ -385,6 +391,15 @@ def escuchar_teclado_braille():
             if accion is None:
                 print(f"Patrón no reconocido: {linea}")
                 continue
+
+            ahora = time.monotonic()
+            pulsaciones += 1
+            puente_mqtt.publicar_telemetria({
+                "pulsaciones_total": pulsaciones,
+                "intervalo_ms": int((ahora - t_anterior) * 1000),
+                "caracteres_linea": len(texto),
+            })
+            t_anterior = ahora
 
             if accion == "ESPACIO":
                 if palabra:
@@ -448,6 +463,7 @@ def escuchar_teclado_braille():
         print("\nPrograma finalizado por el usuario.")
         hablar("Sistema apagado")
     finally:
+        puente_mqtt.detener()
         if arduino is not None and arduino.is_open:
             arduino.close()
 

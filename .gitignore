@@ -236,3 +236,5 @@ __pycache__/
 broker/passwd
 broker/data/
 puente/cola_mqtt.jsonl
+.vscode/
+modelo/ejemplo_resultado.json
