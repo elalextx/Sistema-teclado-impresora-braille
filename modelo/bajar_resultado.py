@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Baja el resultado de BETO desde Hugging Face y lo valida.
 
-Uso: python modelo/bajar_resultado.py texto.txt
+Uso: python modelo/bajar_resultado.py texto.txt [--salida corregido.txt]
 Revisa versión, esquema y que el resultado corresponda al texto
 enviado (SHA-256). Si algo falla, termina con error.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -39,14 +40,17 @@ def validar(resultado, sha_esperado):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("Uso: python modelo/bajar_resultado.py texto.txt")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("texto")
+    ap.add_argument("--salida", help="archivo donde guardar el texto corregido")
+    args = ap.parse_args()
+
     leer_env()
     token = os.environ.get("HF_TOKEN_ESCRITURA")
     if not token:
         sys.exit("Falta HF_TOKEN_ESCRITURA en el archivo .env")
 
-    contenido = Path(sys.argv[1]).read_text(encoding="utf-8")
+    contenido = Path(args.texto).read_text(encoding="utf-8")
     sha_local = hashlib.sha256(contenido.encode("utf-8")).hexdigest()
 
     ruta = hf_hub_download(
@@ -66,6 +70,11 @@ def main():
     print(f"[OK] Resultado válido ({resultado['fecha_utc']})")
     for linea in resultado["lineas"]:
         print(f"  {linea['original']}  ->  {linea['corregida']}")
+
+    if args.salida:
+        corregido = "\n".join(l["corregida"] for l in resultado["lineas"]) + "\n"
+        Path(args.salida).write_text(corregido, encoding="utf-8")
+        print(f"[OK] Texto corregido guardado en {args.salida}")
 
 
 if __name__ == "__main__":
