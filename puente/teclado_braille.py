@@ -145,7 +145,7 @@ class CorrectorTransformer:
         from transformers import AutoModelForMaskedLM, AutoTokenizer
         self._torch = torch
         print(f"Cargando modelo Transformer '{nombre_modelo}'...")
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = self._torch.device("cuda" if self._torch.cuda.is_available() else "cpu")
         self.tokenizer = AutoTokenizer.from_pretrained(nombre_modelo)
         self.model = AutoModelForMaskedLM.from_pretrained(nombre_modelo).to(self.device)
         self.model.eval()
@@ -208,10 +208,10 @@ class CorrectorTransformer:
 
         mask_idx = mask_positions[0].item()
 
-        with self._torch.no_grad():
+        with self._self._torch.no_grad():
             outputs = self.model(**inputs)
             logits = outputs.logits[0, mask_idx]
-            log_probs = torch.log_softmax(logits, dim=-1)
+            log_probs = self._torch.log_softmax(logits, dim=-1)
 
         original = palabras[indice].lower()
         base_orig = quitar_tildes(original)
