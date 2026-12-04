@@ -19,3 +19,7 @@ topic write micro/eq07/agente/decision
 # lider: publica y lee el latido del clúster
 user lider
 topic readwrite micro/eq07/cluster/lider
+
+# bridge: replica todo el árbol del equipo entre Raspberry y PC
+user bridge
+topic readwrite micro/eq07/#

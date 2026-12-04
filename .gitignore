@@ -241,3 +241,4 @@ modelo/ejemplo_resultado.json
 agente/memoria.jsonl
 agente/decision.json
 agente/informes/
+broker/mosquitto_bridge.conf
