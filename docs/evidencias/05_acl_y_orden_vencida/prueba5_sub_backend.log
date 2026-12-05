@@ -1,0 +1,11 @@
+[04:13:36.640] micro/eq07/actuador/impresora/estado {"actuador": "impresora", "estado": "libre", "detalle": "nodo n2 iniciado"}
+[04:15:01.005] micro/eq07/actuador/impresora/cmd {"id":"ord-vencida-05","accion":"imprimir","archivo":"prueba_vencida.txt","expira":"2020-01-01T00:00:00Z"}
+[04:15:01.012] micro/eq07/actuador/impresora/cmd {"id":"ord-vencida-05","accion":"imprimir","archivo":"prueba_vencida.txt","expira":"2020-01-01T00:00:00Z"}
+[04:15:03.018] micro/eq07/actuador/impresora/cmd {"id":"ord-dup-05","accion":"imprimir","archivo":"prueba_dup.txt","expira":"2026-12-05T07:20:03Z"}
+[04:15:03.020] micro/eq07/actuador/impresora/estado {"actuador": "impresora", "estado": "imprimiendo", "detalle": "ord-dup-05 (prueba_dup.txt)"}
+[04:15:03.029] micro/eq07/actuador/impresora/cmd {"id":"ord-dup-05","accion":"imprimir","archivo":"prueba_dup.txt","expira":"2026-12-05T07:20:03Z"}
+[04:15:03.036] micro/eq07/actuador/impresora/estado {"actuador": "impresora", "estado": "imprimiendo", "detalle": "ord-dup-05 (prueba_dup.txt)"}
+[04:15:05.031] micro/eq07/actuador/impresora/cmd {"id":"ord-dup-05","accion":"imprimir","archivo":"prueba_dup.txt","expira":"2026-12-05T07:20:03Z"}
+[04:15:05.041] micro/eq07/actuador/impresora/cmd {"id":"ord-dup-05","accion":"imprimir","archivo":"prueba_dup.txt","expira":"2026-12-05T07:20:03Z"}
+[04:15:08.021] micro/eq07/actuador/impresora/estado {"actuador": "impresora", "estado": "libre", "detalle": "fin ord-dup-05"}
+[04:15:08.024] micro/eq07/actuador/impresora/estado {"actuador": "impresora", "estado": "libre", "detalle": "fin ord-dup-05"}

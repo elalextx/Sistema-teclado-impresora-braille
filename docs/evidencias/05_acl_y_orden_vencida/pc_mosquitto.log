@@ -1,0 +1,881 @@
+1796454787: Info: running mosquitto as user: alex.
+1796454787: Restored 4 base messages
+1796454787: Restored 4 retained messages
+1796454787: Restored 1 clients
+1796454787: Restored 1 subscriptions
+1796454787: Restored 0 client messages
+1796454787: mosquitto version 2.1.2 starting
+1796454787: Config loaded from broker/mosquitto_bridge.conf.
+1796454787: Bridge support available.
+1796454787: Persistence support available.
+1796454787: TLS support available.
+1796454787: TLS-PSK support available.
+1796454787: Websockets support available.
+1796454787: Plugin builtin-security has registered to receive 'basic-auth' events.
+1796454787: Warning: File broker/acl has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 broker/acl`.
+
+1796454787: Plugin builtin-security has registered to receive 'acl-check' events.
+1796454787: Opening ipv4 listen socket on port 1883.
+1796454787: Bridge local.cachyos-x8664.puente-rpi doing local SUBSCRIBE on topic micro/eq07/#
+1796454787: Connecting bridge puente-rpi (127.0.0.1:1884)
+1796454787: Bridge cachyos-x8664.puente-rpi sending CONNECT
+1796454787: mosquitto version 2.1.2 running
+1796454787: Received CONNACK on connection local.cachyos-x8664.puente-rpi.
+1796454787: Bridge local.cachyos-x8664.puente-rpi sending SUBSCRIBE (Mid: 380, Topic: micro/eq07/#, QoS: 1, Options: 0x00)
+1796454787: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m381, 'micro/eq07/nodo/n1/estado', ... (34 bytes))
+1796454787: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m382, 'micro/eq07/nodo/n2/estado', ... (35 bytes))
+1796454787: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m383, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454787: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m384, 'micro/eq07/cluster/lider', ... (61 bytes))
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1134, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1134, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1135, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1135, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1136, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1136, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1137, 'micro/eq07/nodo/n1/estado', ... (35 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1137, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1138, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1138, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1139, 'micro/eq07/nodo/n1/estado', ... (34 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1139, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1140, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1140, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1141, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1141, rc0)
+1796454787: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 379, RC:0)
+1796454787: Received SUBACK from local.cachyos-x8664.puente-rpi
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r1, m1142, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1142, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r1, m1143, 'micro/eq07/nodo/n1/estado', ... (34 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1143, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r1, m1144, 'micro/eq07/nodo/n2/estado', ... (35 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1144, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r1, m1145, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1145, rc0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1146, 'micro/eq07/nodo/n1/estado', ... (34 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1146, rc0)
+1796454787: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 381, RC:0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1147, 'micro/eq07/nodo/n2/estado', ... (35 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1147, rc0)
+1796454787: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 382, RC:0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1148, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1148, rc0)
+1796454787: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 383, RC:0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1149, 'micro/eq07/cluster/lider', ... (61 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1149, rc0)
+1796454787: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 384, RC:0)
+1796454787: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1150, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454787: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1150, rc0)
+1796454792: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1151, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454792: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1151, rc0)
+1796454795: New connection from 127.0.0.1:47625 on port 1883.
+1796454795: New client connected from 127.0.0.1:47625 as eq07-backend (p4, c1, k15, u'backend').
+1796454795: No will message specified.
+1796454795: Sending CONNACK to eq07-backend (0, 0)
+1796454795: Received SUBSCRIBE from eq07-backend
+1796454795: 	micro/eq07/# (QoS 1)
+1796454795: eq07-backend 1 micro/eq07/#
+1796454795: Sending SUBACK to eq07-backend
+1796454795: Sending PUBLISH to eq07-backend (d0, q1, r1, m1, 'micro/eq07/nodo/n1/estado', ... (34 bytes))
+1796454795: Sending PUBLISH to eq07-backend (d0, q1, r1, m2, 'micro/eq07/nodo/n2/estado', ... (35 bytes))
+1796454795: Sending PUBLISH to eq07-backend (d0, q1, r1, m3, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454795: Sending PUBLISH to eq07-backend (d0, q1, r1, m4, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454795: Received PUBACK from eq07-backend (Mid: 1, RC:0)
+1796454795: Received PUBACK from eq07-backend (Mid: 2, RC:0)
+1796454795: Received PUBACK from eq07-backend (Mid: 3, RC:0)
+1796454795: Received PUBACK from eq07-backend (Mid: 4, RC:0)
+1796454797: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1152, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454797: Sending PUBLISH to eq07-backend (d0, q1, r0, m5, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454797: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1152, rc0)
+1796454797: Received PUBACK from eq07-backend (Mid: 5, RC:0)
+1796454801: New connection from 127.0.0.1:54947 on port 1883.
+1796454801: New client connected from 127.0.0.1:54947 as eq07-lider-pc (p4, c1, k15, u'lider').
+1796454801: No will message specified.
+1796454801: Sending CONNACK to eq07-lider-pc (0, 0)
+1796454801: Received SUBSCRIBE from eq07-lider-pc
+1796454801: 	micro/eq07/cluster/lider (QoS 1)
+1796454801: eq07-lider-pc 1 micro/eq07/cluster/lider
+1796454801: Sending SUBACK to eq07-lider-pc
+1796454801: Sending PUBLISH to eq07-lider-pc (d0, q1, r1, m1, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454801: Received PUBACK from eq07-lider-pc (Mid: 1, RC:0)
+1796454802: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1153, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454802: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m2, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454802: Sending PUBLISH to eq07-backend (d0, q1, r0, m6, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454802: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1153, rc0)
+1796454802: Received PUBACK from eq07-lider-pc (Mid: 2, RC:0)
+1796454802: Received PUBACK from eq07-backend (Mid: 6, RC:0)
+1796454807: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1154, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454807: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m3, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454807: Sending PUBLISH to eq07-backend (d0, q1, r0, m7, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454807: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1154, rc0)
+1796454807: Received PUBACK from eq07-lider-pc (Mid: 3, RC:0)
+1796454807: Received PUBACK from eq07-backend (Mid: 7, RC:0)
+1796454809: New connection from 127.0.0.1:51541 on port 1883.
+1796454809: New client connected from 127.0.0.1:51541 as eq07-n2 (p4, c1, k15, u'nodo').
+1796454809: Will message specified (35 bytes) (r1, q1).
+1796454809: 	micro/eq07/nodo/n2/estado
+1796454809: Sending CONNACK to eq07-n2 (0, 0)
+1796454809: Received PUBLISH from eq07-n2 (d0, q1, r1, m1, 'micro/eq07/nodo/n2/estado', ... (34 bytes))
+1796454809: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m385, 'micro/eq07/nodo/n2/estado', ... (34 bytes))
+1796454809: Sending PUBLISH to eq07-backend (d0, q1, r0, m8, 'micro/eq07/nodo/n2/estado', ... (34 bytes))
+1796454809: Sending PUBACK to eq07-n2 (m1, rc0)
+1796454809: Received PUBLISH from eq07-n2 (d0, q1, r1, m2, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454809: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m386, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454809: Sending PUBLISH to eq07-backend (d0, q1, r0, m9, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454809: Sending PUBACK to eq07-n2 (m2, rc0)
+1796454809: Received SUBSCRIBE from eq07-n2
+1796454809: 	micro/eq07/actuador/impresora/cmd (QoS 1)
+1796454809: eq07-n2 1 micro/eq07/actuador/impresora/cmd
+1796454809: Sending SUBACK to eq07-n2
+1796454809: Received SUBSCRIBE from eq07-n2
+1796454809: 	micro/eq07/cluster/lider (QoS 1)
+1796454809: eq07-n2 1 micro/eq07/cluster/lider
+1796454809: Sending SUBACK to eq07-n2
+1796454809: Sending PUBLISH to eq07-n2 (d0, q1, r1, m1, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454809: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1155, 'micro/eq07/nodo/n2/estado', ... (34 bytes))
+1796454809: Sending PUBLISH to eq07-backend (d0, q1, r0, m10, 'micro/eq07/nodo/n2/estado', ... (34 bytes))
+1796454809: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1155, rc0)
+1796454809: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 385, RC:0)
+1796454809: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1156, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454809: Sending PUBLISH to eq07-backend (d0, q1, r0, m11, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454809: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1156, rc0)
+1796454809: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 386, RC:0)
+1796454809: Received PUBACK from eq07-n2 (Mid: 1, RC:0)
+1796454809: Received PUBACK from eq07-backend (Mid: 8, RC:0)
+1796454809: Received PUBACK from eq07-backend (Mid: 9, RC:0)
+1796454809: Received PUBACK from eq07-backend (Mid: 10, RC:0)
+1796454809: Received PUBACK from eq07-backend (Mid: 11, RC:0)
+1796454810: Received PINGREQ from eq07-backend
+1796454810: Sending PINGRESP to eq07-backend
+1796454812: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1157, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454812: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m4, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454812: Sending PUBLISH to eq07-n2 (d0, q1, r0, m2, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454812: Sending PUBLISH to eq07-backend (d0, q1, r0, m12, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454812: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1157, rc0)
+1796454812: Received PUBACK from eq07-n2 (Mid: 2, RC:0)
+1796454812: Received PUBACK from eq07-lider-pc (Mid: 4, RC:0)
+1796454812: Received PUBACK from eq07-backend (Mid: 12, RC:0)
+1796454816: New connection from 127.0.0.1:55522 on port 1883.
+1796454816: New client connected from 127.0.0.1:55522 as auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (p4, c1, k60, u'backend').
+1796454816: No will message specified.
+1796454816: Sending CONNACK to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (0, 0)
+1796454816: Received SUBSCRIBE from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454816: 	micro/eq07/nodo/n1/telemetria (QoS 0)
+1796454816: auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 0 micro/eq07/nodo/n1/telemetria
+1796454816: 	micro/eq07/actuador/impresora/# (QoS 0)
+1796454816: auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 0 micro/eq07/actuador/impresora/#
+1796454816: Sending SUBACK to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454816: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r1, m0, 'micro/eq07/actuador/impresora/estado', ... (75 bytes))
+1796454816: Received PINGREQ from eq07-lider-pc
+1796454816: Sending PINGRESP to eq07-lider-pc
+1796454817: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1158, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454817: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m5, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454817: Sending PUBLISH to eq07-n2 (d0, q1, r0, m3, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454817: Sending PUBLISH to eq07-backend (d0, q1, r0, m13, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454817: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1158, rc0)
+1796454817: Received PUBACK from eq07-n2 (Mid: 3, RC:0)
+1796454817: Received PUBACK from eq07-lider-pc (Mid: 5, RC:0)
+1796454817: Received PUBACK from eq07-backend (Mid: 13, RC:0)
+1796454822: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1159, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454822: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m6, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454822: Sending PUBLISH to eq07-n2 (d0, q1, r0, m4, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454822: Sending PUBLISH to eq07-backend (d0, q1, r0, m14, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454822: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1159, rc0)
+1796454822: Received PUBACK from eq07-n2 (Mid: 4, RC:0)
+1796454822: Received PUBACK from eq07-lider-pc (Mid: 6, RC:0)
+1796454822: Received PUBACK from eq07-backend (Mid: 14, RC:0)
+1796454824: Received PINGREQ from eq07-n2
+1796454824: Sending PINGRESP to eq07-n2
+1796454825: Received PINGREQ from eq07-backend
+1796454825: Sending PINGRESP to eq07-backend
+1796454828: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1160, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454828: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m7, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454828: Sending PUBLISH to eq07-n2 (d0, q1, r0, m5, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454828: Sending PUBLISH to eq07-backend (d0, q1, r0, m15, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454828: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1160, rc0)
+1796454828: Received PUBACK from eq07-n2 (Mid: 5, RC:0)
+1796454828: Received PUBACK from eq07-lider-pc (Mid: 7, RC:0)
+1796454828: Received PUBACK from eq07-backend (Mid: 15, RC:0)
+1796454832: Received PINGREQ from eq07-lider-pc
+1796454832: Sending PINGRESP to eq07-lider-pc
+1796454832: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1161, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454832: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m8, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454832: Sending PUBLISH to eq07-n2 (d0, q1, r0, m6, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454832: Sending PUBLISH to eq07-backend (d0, q1, r0, m16, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454832: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1161, rc0)
+1796454832: Received PUBACK from eq07-n2 (Mid: 6, RC:0)
+1796454832: Received PUBACK from eq07-lider-pc (Mid: 8, RC:0)
+1796454832: Received PUBACK from eq07-backend (Mid: 16, RC:0)
+1796454837: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1162, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454837: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m9, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454837: Sending PUBLISH to eq07-n2 (d0, q1, r0, m7, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454837: Sending PUBLISH to eq07-backend (d0, q1, r0, m17, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454837: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1162, rc0)
+1796454837: Received PUBACK from eq07-lider-pc (Mid: 9, RC:0)
+1796454837: Received PUBACK from eq07-n2 (Mid: 7, RC:0)
+1796454837: Received PUBACK from eq07-backend (Mid: 17, RC:0)
+1796454840: Received PINGREQ from eq07-n2
+1796454840: Sending PINGRESP to eq07-n2
+1796454841: Received PINGREQ from eq07-backend
+1796454841: Sending PINGRESP to eq07-backend
+1796454842: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1163, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454842: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m10, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454842: Sending PUBLISH to eq07-n2 (d0, q1, r0, m8, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454842: Sending PUBLISH to eq07-backend (d0, q1, r0, m18, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454842: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1163, rc0)
+1796454842: Received PUBACK from eq07-n2 (Mid: 8, RC:0)
+1796454842: Received PUBACK from eq07-lider-pc (Mid: 10, RC:0)
+1796454842: Received PUBACK from eq07-backend (Mid: 18, RC:0)
+1796454847: Received PINGREQ from eq07-lider-pc
+1796454847: Sending PINGRESP to eq07-lider-pc
+1796454847: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1164, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454847: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m11, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454847: Sending PUBLISH to eq07-n2 (d0, q1, r0, m9, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454847: Sending PUBLISH to eq07-backend (d0, q1, r0, m19, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454847: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1164, rc0)
+1796454847: Received PUBACK from eq07-n2 (Mid: 9, RC:0)
+1796454847: Received PUBACK from eq07-lider-pc (Mid: 11, RC:0)
+1796454848: Received PUBACK from eq07-backend (Mid: 19, RC:0)
+1796454852: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1165, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454852: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m12, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454852: Sending PUBLISH to eq07-n2 (d0, q1, r0, m10, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454852: Sending PUBLISH to eq07-backend (d0, q1, r0, m20, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454852: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1165, rc0)
+1796454852: Received PUBACK from eq07-n2 (Mid: 10, RC:0)
+1796454852: Received PUBACK from eq07-lider-pc (Mid: 12, RC:0)
+1796454852: Received PUBACK from eq07-backend (Mid: 20, RC:0)
+1796454855: Received PINGREQ from eq07-n2
+1796454855: Sending PINGRESP to eq07-n2
+1796454856: Received PINGREQ from eq07-backend
+1796454856: Sending PINGRESP to eq07-backend
+1796454857: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1166, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454857: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m13, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454857: Sending PUBLISH to eq07-n2 (d0, q1, r0, m11, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454857: Sending PUBLISH to eq07-backend (d0, q1, r0, m21, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454857: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1166, rc0)
+1796454857: Received PUBACK from eq07-n2 (Mid: 11, RC:0)
+1796454857: Received PUBACK from eq07-lider-pc (Mid: 13, RC:0)
+1796454857: Received PUBACK from eq07-backend (Mid: 21, RC:0)
+1796454862: Received PINGREQ from eq07-lider-pc
+1796454862: Sending PINGRESP to eq07-lider-pc
+1796454862: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1167, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454862: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m14, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454862: Sending PUBLISH to eq07-n2 (d0, q1, r0, m12, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454862: Sending PUBLISH to eq07-backend (d0, q1, r0, m22, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454862: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1167, rc0)
+1796454862: Received PUBACK from eq07-n2 (Mid: 12, RC:0)
+1796454862: Received PUBACK from eq07-lider-pc (Mid: 14, RC:0)
+1796454862: Received PUBACK from eq07-backend (Mid: 22, RC:0)
+1796454867: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1168, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454867: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m15, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454867: Sending PUBLISH to eq07-n2 (d0, q1, r0, m13, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454867: Sending PUBLISH to eq07-backend (d0, q1, r0, m23, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454867: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1168, rc0)
+1796454867: Received PUBACK from eq07-n2 (Mid: 13, RC:0)
+1796454867: Received PUBACK from eq07-lider-pc (Mid: 15, RC:0)
+1796454867: Received PUBACK from eq07-backend (Mid: 23, RC:0)
+1796454870: Received PINGREQ from eq07-n2
+1796454870: Sending PINGRESP to eq07-n2
+1796454871: Received PINGREQ from eq07-backend
+1796454871: Sending PINGRESP to eq07-backend
+1796454872: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1169, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454872: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m16, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454872: Sending PUBLISH to eq07-n2 (d0, q1, r0, m14, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454872: Sending PUBLISH to eq07-backend (d0, q1, r0, m24, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454872: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1169, rc0)
+1796454872: Received PUBACK from eq07-n2 (Mid: 14, RC:0)
+1796454872: Received PUBACK from eq07-lider-pc (Mid: 16, RC:0)
+1796454872: Received PUBACK from eq07-backend (Mid: 24, RC:0)
+1796454876: Received PINGREQ from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454876: Sending PINGRESP to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454877: Received PINGREQ from eq07-lider-pc
+1796454877: Sending PINGRESP to eq07-lider-pc
+1796454877: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1170, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454877: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m17, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454877: Sending PUBLISH to eq07-n2 (d0, q1, r0, m15, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454877: Sending PUBLISH to eq07-backend (d0, q1, r0, m25, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454877: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1170, rc0)
+1796454877: Received PUBACK from eq07-lider-pc (Mid: 17, RC:0)
+1796454877: Received PUBACK from eq07-n2 (Mid: 15, RC:0)
+1796454878: Received PUBACK from eq07-backend (Mid: 25, RC:0)
+1796454882: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1171, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454882: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m18, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454882: Sending PUBLISH to eq07-n2 (d0, q1, r0, m16, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454882: Sending PUBLISH to eq07-backend (d0, q1, r0, m26, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454882: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1171, rc0)
+1796454882: Received PUBACK from eq07-lider-pc (Mid: 18, RC:0)
+1796454882: Received PUBACK from eq07-n2 (Mid: 16, RC:0)
+1796454882: Received PUBACK from eq07-backend (Mid: 26, RC:0)
+1796454886: Received PINGREQ from eq07-n2
+1796454886: Sending PINGRESP to eq07-n2
+1796454887: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1172, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454887: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m19, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454887: Sending PUBLISH to eq07-n2 (d0, q1, r0, m17, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454887: Sending PUBLISH to eq07-backend (d0, q1, r0, m27, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454887: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1172, rc0)
+1796454887: Received PUBACK from eq07-n2 (Mid: 17, RC:0)
+1796454887: Received PUBACK from eq07-lider-pc (Mid: 19, RC:0)
+1796454887: Received PUBACK from eq07-backend (Mid: 27, RC:0)
+1796454887: Received PINGREQ from eq07-backend
+1796454887: Sending PINGRESP to eq07-backend
+1796454892: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1173, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454892: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m20, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454892: Sending PUBLISH to eq07-n2 (d0, q1, r0, m18, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454892: Sending PUBLISH to eq07-backend (d0, q1, r0, m28, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454892: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1173, rc0)
+1796454892: Received PUBACK from eq07-n2 (Mid: 18, RC:0)
+1796454892: Received PUBACK from eq07-lider-pc (Mid: 20, RC:0)
+1796454892: Received PUBACK from eq07-backend (Mid: 28, RC:0)
+1796454893: Received PINGREQ from eq07-lider-pc
+1796454893: Sending PINGRESP to eq07-lider-pc
+1796454897: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1174, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454897: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m21, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454897: Sending PUBLISH to eq07-n2 (d0, q1, r0, m19, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454897: Sending PUBLISH to eq07-backend (d0, q1, r0, m29, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454897: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1174, rc0)
+1796454897: Received PUBACK from eq07-lider-pc (Mid: 21, RC:0)
+1796454897: Received PUBACK from eq07-n2 (Mid: 19, RC:0)
+1796454897: Received PUBACK from eq07-backend (Mid: 29, RC:0)
+1796454898: New connection from 127.0.0.1:44008 on port 1883.
+1796454898: New client connected from 127.0.0.1:44008 as auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (p4, c1, k60, u'agente').
+1796454898: No will message specified.
+1796454898: Sending CONNACK to auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (0, 0)
+1796454898: Denied PUBLISH from auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (d0, q1, r0, m1, 'micro/eq07/nodo/n1/telemetria', ... (89 bytes))
+1796454898: Sending PUBACK to auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (m1, rc135)
+1796454898: Client auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 [127.0.0.1:44008] disconnected: connection closed by client.
+1796454900: New connection from 127.0.0.1:44018 on port 1883.
+1796454900: New client connected from 127.0.0.1:44018 as auto-A3742A28-807B-A658-CECE-8C8968E0CE8B (p4, c1, k60, u'agente').
+1796454900: No will message specified.
+1796454900: Sending CONNACK to auto-A3742A28-807B-A658-CECE-8C8968E0CE8B (0, 0)
+1796454901: Received PUBLISH from auto-A3742A28-807B-A658-CECE-8C8968E0CE8B (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to eq07-n2 (d0, q1, r0, m20, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r0, m387, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to eq07-backend (d0, q1, r0, m30, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBACK to auto-A3742A28-807B-A658-CECE-8C8968E0CE8B (m1, rc0)
+1796454901: Client auto-A3742A28-807B-A658-CECE-8C8968E0CE8B [127.0.0.1:44018] disconnected: connection closed by client.
+1796454901: Received PUBACK from eq07-backend (Mid: 30, RC:0)
+1796454901: Received PUBACK from eq07-n2 (Mid: 20, RC:0)
+1796454901: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1175, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to eq07-n2 (d0, q1, r0, m21, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBLISH to eq07-backend (d0, q1, r0, m31, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+1796454901: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1175, rc0)
+1796454901: Received PUBACK from eq07-backend (Mid: 31, RC:0)
+1796454901: Received PUBACK from eq07-n2 (Mid: 21, RC:0)
+1796454901: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 387, RC:0)
+1796454902: Received PINGREQ from eq07-n2
+1796454902: Sending PINGRESP to eq07-n2
+1796454902: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1176, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454902: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m22, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454902: Sending PUBLISH to eq07-n2 (d0, q1, r0, m22, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454902: Sending PUBLISH to eq07-backend (d0, q1, r0, m32, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454902: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1176, rc0)
+1796454902: Received PUBACK from eq07-n2 (Mid: 22, RC:0)
+1796454902: Received PUBACK from eq07-lider-pc (Mid: 22, RC:0)
+1796454902: Received PUBACK from eq07-backend (Mid: 32, RC:0)
+1796454903: New connection from 127.0.0.1:44022 on port 1883.
+1796454903: New client connected from 127.0.0.1:44022 as auto-FAC9C62B-258C-A3CF-5411-56444051E090 (p4, c1, k60, u'agente').
+1796454903: No will message specified.
+1796454903: Sending CONNACK to auto-FAC9C62B-258C-A3CF-5411-56444051E090 (0, 0)
+1796454903: Received PUBLISH from auto-FAC9C62B-258C-A3CF-5411-56444051E090 (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to eq07-n2 (d0, q1, r0, m23, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r0, m388, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to eq07-backend (d0, q1, r0, m33, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBACK to auto-FAC9C62B-258C-A3CF-5411-56444051E090 (m1, rc0)
+1796454903: Client auto-FAC9C62B-258C-A3CF-5411-56444051E090 [127.0.0.1:44022] disconnected: connection closed by client.
+1796454903: Received PUBACK from eq07-backend (Mid: 33, RC:0)
+1796454903: Received PINGREQ from eq07-backend
+1796454903: Sending PINGRESP to eq07-backend
+1796454903: Received PUBLISH from eq07-n2 (d0, q1, r1, m5, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m389, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBLISH to eq07-backend (d0, q1, r0, m34, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBACK to eq07-n2 (m5, rc0)
+1796454903: Received PUBACK from eq07-n2 (Mid: 23, RC:0)
+1796454903: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1177, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to eq07-n2 (d0, q1, r0, m24, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBLISH to eq07-backend (d0, q1, r0, m35, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454903: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1177, rc0)
+1796454903: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 388, RC:0)
+1796454903: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1178, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBLISH to eq07-backend (d0, q1, r0, m36, 'micro/eq07/actuador/impresora/estado', ... (92 bytes))
+1796454903: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1178, rc0)
+1796454903: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 389, RC:0)
+1796454903: Received PUBACK from eq07-n2 (Mid: 24, RC:0)
+1796454903: Received PUBACK from eq07-backend (Mid: 34, RC:0)
+1796454903: Received PUBACK from eq07-backend (Mid: 35, RC:0)
+1796454903: Received PUBACK from eq07-backend (Mid: 36, RC:0)
+1796454905: New connection from 127.0.0.1:44026 on port 1883.
+1796454905: New client connected from 127.0.0.1:44026 as auto-7F82032E-7D31-4364-4C9E-35101A05791E (p4, c1, k60, u'agente').
+1796454905: No will message specified.
+1796454905: Sending CONNACK to auto-7F82032E-7D31-4364-4C9E-35101A05791E (0, 0)
+1796454905: Received PUBLISH from auto-7F82032E-7D31-4364-4C9E-35101A05791E (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to eq07-n2 (d0, q1, r0, m25, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r0, m390, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to eq07-backend (d0, q1, r0, m37, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBACK to auto-7F82032E-7D31-4364-4C9E-35101A05791E (m1, rc0)
+1796454905: Client auto-7F82032E-7D31-4364-4C9E-35101A05791E [127.0.0.1:44026] disconnected: connection closed by client.
+1796454905: Received PUBACK from eq07-backend (Mid: 37, RC:0)
+1796454905: Received PUBACK from eq07-n2 (Mid: 25, RC:0)
+1796454905: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1179, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to eq07-n2 (d0, q1, r0, m26, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBLISH to eq07-backend (d0, q1, r0, m38, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+1796454905: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1179, rc0)
+1796454905: Received PUBACK from eq07-n2 (Mid: 26, RC:0)
+1796454905: Received PUBACK from eq07-backend (Mid: 38, RC:0)
+1796454905: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 390, RC:0)
+1796454907: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1180, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454907: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m23, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454907: Sending PUBLISH to eq07-n2 (d0, q1, r0, m27, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454907: Sending PUBLISH to eq07-backend (d0, q1, r0, m39, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454907: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1180, rc0)
+1796454907: Received PUBACK from eq07-n2 (Mid: 27, RC:0)
+1796454907: Received PUBACK from eq07-lider-pc (Mid: 23, RC:0)
+1796454907: Received PUBACK from eq07-backend (Mid: 39, RC:0)
+1796454908: Received PUBLISH from eq07-n2 (d0, q1, r1, m6, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBLISH to local.cachyos-x8664.puente-rpi (d0, q1, r1, m391, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBLISH to eq07-backend (d0, q1, r0, m40, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBACK to eq07-n2 (m6, rc0)
+1796454908: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1181, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBLISH to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83 (d0, q0, r0, m0, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBLISH to eq07-backend (d0, q1, r0, m41, 'micro/eq07/actuador/impresora/estado', ... (73 bytes))
+1796454908: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1181, rc0)
+1796454908: Received PUBACK from local.cachyos-x8664.puente-rpi (Mid: 391, RC:0)
+1796454908: Received PUBACK from eq07-backend (Mid: 40, RC:0)
+1796454908: Received PUBACK from eq07-backend (Mid: 41, RC:0)
+1796454908: Received PINGREQ from eq07-lider-pc
+1796454908: Sending PINGRESP to eq07-lider-pc
+1796454912: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1182, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454912: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m24, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454912: Sending PUBLISH to eq07-n2 (d0, q1, r0, m28, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454912: Sending PUBLISH to eq07-backend (d0, q1, r0, m42, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454912: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1182, rc0)
+1796454912: Received PUBACK from eq07-n2 (Mid: 28, RC:0)
+1796454912: Received PUBACK from eq07-lider-pc (Mid: 24, RC:0)
+1796454912: Received PUBACK from eq07-backend (Mid: 42, RC:0)
+1796454917: Received PINGREQ from eq07-n2
+1796454917: Sending PINGRESP to eq07-n2
+1796454917: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1183, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454917: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m25, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454917: Sending PUBLISH to eq07-n2 (d0, q1, r0, m29, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454917: Sending PUBLISH to eq07-backend (d0, q1, r0, m43, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454917: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1183, rc0)
+1796454917: Received PUBACK from eq07-lider-pc (Mid: 25, RC:0)
+1796454917: Received PUBACK from eq07-n2 (Mid: 29, RC:0)
+1796454917: Received PUBACK from eq07-backend (Mid: 43, RC:0)
+1796454918: Received PINGREQ from eq07-backend
+1796454918: Sending PINGRESP to eq07-backend
+1796454922: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1184, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454922: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m26, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454922: Sending PUBLISH to eq07-n2 (d0, q1, r0, m30, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454922: Sending PUBLISH to eq07-backend (d0, q1, r0, m44, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454922: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1184, rc0)
+1796454922: Received PUBACK from eq07-n2 (Mid: 30, RC:0)
+1796454922: Received PUBACK from eq07-lider-pc (Mid: 26, RC:0)
+1796454922: Received PUBACK from eq07-backend (Mid: 44, RC:0)
+1796454923: Received PINGREQ from eq07-lider-pc
+1796454923: Sending PINGRESP to eq07-lider-pc
+1796454927: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1185, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454927: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m27, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454927: Sending PUBLISH to eq07-n2 (d0, q1, r0, m31, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454927: Sending PUBLISH to eq07-backend (d0, q1, r0, m45, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454927: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1185, rc0)
+1796454927: Received PUBACK from eq07-n2 (Mid: 31, RC:0)
+1796454927: Received PUBACK from eq07-lider-pc (Mid: 27, RC:0)
+1796454927: Received PUBACK from eq07-backend (Mid: 45, RC:0)
+1796454932: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1186, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454932: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m28, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454932: Sending PUBLISH to eq07-n2 (d0, q1, r0, m32, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454932: Sending PUBLISH to eq07-backend (d0, q1, r0, m46, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454932: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1186, rc0)
+1796454932: Received PUBACK from eq07-lider-pc (Mid: 28, RC:0)
+1796454932: Received PUBACK from eq07-n2 (Mid: 32, RC:0)
+1796454932: Received PUBACK from eq07-backend (Mid: 46, RC:0)
+1796454933: Received PINGREQ from eq07-n2
+1796454933: Sending PINGRESP to eq07-n2
+1796454934: Received PINGREQ from eq07-backend
+1796454934: Sending PINGRESP to eq07-backend
+1796454937: Received PINGREQ from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454937: Sending PINGRESP to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454937: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1187, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454937: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m29, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454937: Sending PUBLISH to eq07-n2 (d0, q1, r0, m33, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454937: Sending PUBLISH to eq07-backend (d0, q1, r0, m47, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454937: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1187, rc0)
+1796454937: Received PUBACK from eq07-n2 (Mid: 33, RC:0)
+1796454937: Received PUBACK from eq07-lider-pc (Mid: 29, RC:0)
+1796454937: Received PUBACK from eq07-backend (Mid: 47, RC:0)
+1796454938: Received PINGREQ from eq07-lider-pc
+1796454938: Sending PINGRESP to eq07-lider-pc
+1796454942: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1188, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454942: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m30, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454942: Sending PUBLISH to eq07-n2 (d0, q1, r0, m34, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454942: Sending PUBLISH to eq07-backend (d0, q1, r0, m48, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454942: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1188, rc0)
+1796454942: Received PUBACK from eq07-n2 (Mid: 34, RC:0)
+1796454942: Received PUBACK from eq07-lider-pc (Mid: 30, RC:0)
+1796454942: Received PUBACK from eq07-backend (Mid: 48, RC:0)
+1796454948: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1189, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454948: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m31, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454948: Sending PUBLISH to eq07-n2 (d0, q1, r0, m35, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454948: Sending PUBLISH to eq07-backend (d0, q1, r0, m49, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454948: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1189, rc0)
+1796454948: Received PUBACK from eq07-n2 (Mid: 35, RC:0)
+1796454948: Received PUBACK from eq07-lider-pc (Mid: 31, RC:0)
+1796454948: Received PUBACK from eq07-backend (Mid: 49, RC:0)
+1796454949: Received PINGREQ from eq07-n2
+1796454949: Sending PINGRESP to eq07-n2
+1796454950: Received PINGREQ from eq07-backend
+1796454950: Sending PINGRESP to eq07-backend
+1796454952: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1190, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454952: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m32, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454952: Sending PUBLISH to eq07-n2 (d0, q1, r0, m36, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454952: Sending PUBLISH to eq07-backend (d0, q1, r0, m50, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454952: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1190, rc0)
+1796454952: Received PUBACK from eq07-n2 (Mid: 36, RC:0)
+1796454952: Received PUBACK from eq07-lider-pc (Mid: 32, RC:0)
+1796454952: Received PUBACK from eq07-backend (Mid: 50, RC:0)
+1796454954: Received PINGREQ from eq07-lider-pc
+1796454954: Sending PINGRESP to eq07-lider-pc
+1796454957: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1191, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454957: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m33, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454957: Sending PUBLISH to eq07-n2 (d0, q1, r0, m37, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454957: Sending PUBLISH to eq07-backend (d0, q1, r0, m51, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454957: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1191, rc0)
+1796454957: Received PUBACK from eq07-n2 (Mid: 37, RC:0)
+1796454957: Received PUBACK from eq07-lider-pc (Mid: 33, RC:0)
+1796454957: Received PUBACK from eq07-backend (Mid: 51, RC:0)
+1796454962: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1192, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454962: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m34, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454962: Sending PUBLISH to eq07-n2 (d0, q1, r0, m38, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454962: Sending PUBLISH to eq07-backend (d0, q1, r0, m52, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454962: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1192, rc0)
+1796454962: Received PUBACK from eq07-n2 (Mid: 38, RC:0)
+1796454962: Received PUBACK from eq07-lider-pc (Mid: 34, RC:0)
+1796454963: Received PUBACK from eq07-backend (Mid: 52, RC:0)
+1796454964: Received PINGREQ from eq07-n2
+1796454964: Sending PINGRESP to eq07-n2
+1796454966: Received PINGREQ from eq07-backend
+1796454966: Sending PINGRESP to eq07-backend
+1796454967: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1193, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454967: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m35, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454967: Sending PUBLISH to eq07-n2 (d0, q1, r0, m39, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454967: Sending PUBLISH to eq07-backend (d0, q1, r0, m53, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454967: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1193, rc0)
+1796454967: Received PUBACK from eq07-n2 (Mid: 39, RC:0)
+1796454967: Received PUBACK from eq07-lider-pc (Mid: 35, RC:0)
+1796454967: Received PUBACK from eq07-backend (Mid: 53, RC:0)
+1796454970: Received PINGREQ from eq07-lider-pc
+1796454970: Sending PINGRESP to eq07-lider-pc
+1796454972: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1194, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454972: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m36, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454972: Sending PUBLISH to eq07-n2 (d0, q1, r0, m40, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454972: Sending PUBLISH to eq07-backend (d0, q1, r0, m54, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454972: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1194, rc0)
+1796454972: Received PUBACK from eq07-lider-pc (Mid: 36, RC:0)
+1796454972: Received PUBACK from eq07-n2 (Mid: 40, RC:0)
+1796454972: Received PUBACK from eq07-backend (Mid: 54, RC:0)
+1796454977: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1195, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454977: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m37, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454977: Sending PUBLISH to eq07-n2 (d0, q1, r0, m41, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454977: Sending PUBLISH to eq07-backend (d0, q1, r0, m55, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454977: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1195, rc0)
+1796454977: Received PUBACK from eq07-n2 (Mid: 41, RC:0)
+1796454977: Received PUBACK from eq07-lider-pc (Mid: 37, RC:0)
+1796454977: Received PUBACK from eq07-backend (Mid: 55, RC:0)
+1796454980: Received PINGREQ from eq07-n2
+1796454980: Sending PINGRESP to eq07-n2
+1796454981: Received PINGREQ from eq07-backend
+1796454981: Sending PINGRESP to eq07-backend
+1796454982: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1196, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454982: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m38, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454982: Sending PUBLISH to eq07-n2 (d0, q1, r0, m42, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454982: Sending PUBLISH to eq07-backend (d0, q1, r0, m56, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454982: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1196, rc0)
+1796454982: Received PUBACK from eq07-n2 (Mid: 42, RC:0)
+1796454982: Received PUBACK from eq07-lider-pc (Mid: 38, RC:0)
+1796454982: Received PUBACK from eq07-backend (Mid: 56, RC:0)
+1796454985: Received PINGREQ from eq07-lider-pc
+1796454985: Sending PINGRESP to eq07-lider-pc
+1796454987: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1197, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454987: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m39, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454987: Sending PUBLISH to eq07-n2 (d0, q1, r0, m43, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454987: Sending PUBLISH to eq07-backend (d0, q1, r0, m57, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454987: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1197, rc0)
+1796454987: Received PUBACK from eq07-n2 (Mid: 43, RC:0)
+1796454987: Received PUBACK from eq07-lider-pc (Mid: 39, RC:0)
+1796454987: Received PUBACK from eq07-backend (Mid: 57, RC:0)
+1796454992: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1198, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454992: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m40, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454992: Sending PUBLISH to eq07-n2 (d0, q1, r0, m44, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454992: Sending PUBLISH to eq07-backend (d0, q1, r0, m58, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454992: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1198, rc0)
+1796454992: Received PUBACK from eq07-n2 (Mid: 44, RC:0)
+1796454992: Received PUBACK from eq07-lider-pc (Mid: 40, RC:0)
+1796454993: Received PUBACK from eq07-backend (Mid: 58, RC:0)
+1796454995: Received PINGREQ from eq07-n2
+1796454995: Sending PINGRESP to eq07-n2
+1796454997: Received PINGREQ from eq07-backend
+1796454997: Sending PINGRESP to eq07-backend
+1796454997: Received PINGREQ from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454997: Sending PINGRESP to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796454997: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1199, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454997: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m41, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454997: Sending PUBLISH to eq07-n2 (d0, q1, r0, m45, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454997: Sending PUBLISH to eq07-backend (d0, q1, r0, m59, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796454997: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1199, rc0)
+1796454997: Received PUBACK from eq07-n2 (Mid: 45, RC:0)
+1796454997: Received PUBACK from eq07-lider-pc (Mid: 41, RC:0)
+1796454997: Received PUBACK from eq07-backend (Mid: 59, RC:0)
+1796455001: Received PINGREQ from eq07-lider-pc
+1796455001: Sending PINGRESP to eq07-lider-pc
+1796455002: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1200, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455002: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m42, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455002: Sending PUBLISH to eq07-n2 (d0, q1, r0, m46, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455002: Sending PUBLISH to eq07-backend (d0, q1, r0, m60, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455002: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1200, rc0)
+1796455002: Received PUBACK from eq07-n2 (Mid: 46, RC:0)
+1796455002: Received PUBACK from eq07-lider-pc (Mid: 42, RC:0)
+1796455002: Received PUBACK from eq07-backend (Mid: 60, RC:0)
+1796455008: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1201, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455008: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m43, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455008: Sending PUBLISH to eq07-n2 (d0, q1, r0, m47, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455008: Sending PUBLISH to eq07-backend (d0, q1, r0, m61, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455008: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1201, rc0)
+1796455008: Received PUBACK from eq07-n2 (Mid: 47, RC:0)
+1796455008: Received PUBACK from eq07-lider-pc (Mid: 43, RC:0)
+1796455008: Received PUBACK from eq07-backend (Mid: 61, RC:0)
+1796455011: Received PINGREQ from eq07-n2
+1796455011: Sending PINGRESP to eq07-n2
+1796455012: Received PINGREQ from eq07-backend
+1796455012: Sending PINGRESP to eq07-backend
+1796455012: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1202, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455012: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m44, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455012: Sending PUBLISH to eq07-n2 (d0, q1, r0, m48, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455012: Sending PUBLISH to eq07-backend (d0, q1, r0, m62, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455012: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1202, rc0)
+1796455012: Received PUBACK from eq07-n2 (Mid: 48, RC:0)
+1796455012: Received PUBACK from eq07-lider-pc (Mid: 44, RC:0)
+1796455013: Received PUBACK from eq07-backend (Mid: 62, RC:0)
+1796455016: Received PINGREQ from eq07-lider-pc
+1796455016: Sending PINGRESP to eq07-lider-pc
+1796455017: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1203, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455017: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m45, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455017: Sending PUBLISH to eq07-n2 (d0, q1, r0, m49, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455017: Sending PUBLISH to eq07-backend (d0, q1, r0, m63, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455017: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1203, rc0)
+1796455017: Received PUBACK from eq07-lider-pc (Mid: 45, RC:0)
+1796455017: Received PUBACK from eq07-n2 (Mid: 49, RC:0)
+1796455017: Received PUBACK from eq07-backend (Mid: 63, RC:0)
+1796455022: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1204, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455022: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m46, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455022: Sending PUBLISH to eq07-n2 (d0, q1, r0, m50, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455022: Sending PUBLISH to eq07-backend (d0, q1, r0, m64, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455022: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1204, rc0)
+1796455022: Received PUBACK from eq07-n2 (Mid: 50, RC:0)
+1796455022: Received PUBACK from eq07-lider-pc (Mid: 46, RC:0)
+1796455023: Received PUBACK from eq07-backend (Mid: 64, RC:0)
+1796455026: Received PINGREQ from eq07-n2
+1796455026: Sending PINGRESP to eq07-n2
+1796455027: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1205, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455027: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m47, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455027: Sending PUBLISH to eq07-n2 (d0, q1, r0, m51, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455027: Sending PUBLISH to eq07-backend (d0, q1, r0, m65, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455027: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1205, rc0)
+1796455027: Received PUBACK from eq07-n2 (Mid: 51, RC:0)
+1796455027: Received PUBACK from eq07-lider-pc (Mid: 47, RC:0)
+1796455028: Received PUBACK from eq07-backend (Mid: 65, RC:0)
+1796455028: Received PINGREQ from eq07-backend
+1796455028: Sending PINGRESP to eq07-backend
+1796455031: Received PINGREQ from eq07-lider-pc
+1796455031: Sending PINGRESP to eq07-lider-pc
+1796455032: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1206, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455032: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m48, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455032: Sending PUBLISH to eq07-n2 (d0, q1, r0, m52, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455032: Sending PUBLISH to eq07-backend (d0, q1, r0, m66, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455032: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1206, rc0)
+1796455032: Received PUBACK from eq07-lider-pc (Mid: 48, RC:0)
+1796455032: Received PUBACK from eq07-n2 (Mid: 52, RC:0)
+1796455032: Received PUBACK from eq07-backend (Mid: 66, RC:0)
+1796455038: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1207, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455038: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m49, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455038: Sending PUBLISH to eq07-n2 (d0, q1, r0, m53, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455038: Sending PUBLISH to eq07-backend (d0, q1, r0, m67, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455038: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1207, rc0)
+1796455038: Received PUBACK from eq07-n2 (Mid: 53, RC:0)
+1796455038: Received PUBACK from eq07-lider-pc (Mid: 49, RC:0)
+1796455038: Received PUBACK from eq07-backend (Mid: 67, RC:0)
+1796455042: Received PINGREQ from eq07-n2
+1796455042: Sending PINGRESP to eq07-n2
+1796455042: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1208, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455042: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m50, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455042: Sending PUBLISH to eq07-n2 (d0, q1, r0, m54, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455042: Sending PUBLISH to eq07-backend (d0, q1, r0, m68, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455042: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1208, rc0)
+1796455042: Received PUBACK from eq07-n2 (Mid: 54, RC:0)
+1796455042: Received PUBACK from eq07-lider-pc (Mid: 50, RC:0)
+1796455042: Received PUBACK from eq07-backend (Mid: 68, RC:0)
+1796455043: Received PINGREQ from eq07-backend
+1796455043: Sending PINGRESP to eq07-backend
+1796455047: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1209, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455047: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m51, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455047: Sending PUBLISH to eq07-n2 (d0, q1, r0, m55, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455047: Sending PUBLISH to eq07-backend (d0, q1, r0, m69, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455047: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1209, rc0)
+1796455047: Received PUBACK from eq07-n2 (Mid: 55, RC:0)
+1796455047: Received PUBACK from eq07-lider-pc (Mid: 51, RC:0)
+1796455047: Received PINGREQ from eq07-lider-pc
+1796455047: Sending PINGRESP to eq07-lider-pc
+1796455047: Received PUBACK from eq07-backend (Mid: 69, RC:0)
+1796455052: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1210, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455052: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m52, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455052: Sending PUBLISH to eq07-n2 (d0, q1, r0, m56, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455052: Sending PUBLISH to eq07-backend (d0, q1, r0, m70, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455052: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1210, rc0)
+1796455052: Received PUBACK from eq07-lider-pc (Mid: 52, RC:0)
+1796455052: Received PUBACK from eq07-n2 (Mid: 56, RC:0)
+1796455052: Received PUBACK from eq07-backend (Mid: 70, RC:0)
+1796455057: Received PINGREQ from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796455057: Sending PINGRESP to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796455057: Received PINGREQ from eq07-n2
+1796455057: Sending PINGRESP to eq07-n2
+1796455057: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1211, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455057: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m53, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455057: Sending PUBLISH to eq07-n2 (d0, q1, r0, m57, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455057: Sending PUBLISH to eq07-backend (d0, q1, r0, m71, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455057: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1211, rc0)
+1796455057: Received PUBACK from eq07-n2 (Mid: 57, RC:0)
+1796455057: Received PUBACK from eq07-lider-pc (Mid: 53, RC:0)
+1796455058: Received PUBACK from eq07-backend (Mid: 71, RC:0)
+1796455059: Received PINGREQ from eq07-backend
+1796455059: Sending PINGRESP to eq07-backend
+1796455063: Received PINGREQ from eq07-lider-pc
+1796455063: Sending PINGRESP to eq07-lider-pc
+1796455063: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1212, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455063: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m54, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455063: Sending PUBLISH to eq07-n2 (d0, q1, r0, m58, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455063: Sending PUBLISH to eq07-backend (d0, q1, r0, m72, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455063: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1212, rc0)
+1796455063: Received PUBACK from eq07-n2 (Mid: 58, RC:0)
+1796455063: Received PUBACK from eq07-lider-pc (Mid: 54, RC:0)
+1796455063: Received PUBACK from eq07-backend (Mid: 72, RC:0)
+1796455067: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1213, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455067: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m55, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455067: Sending PUBLISH to eq07-n2 (d0, q1, r0, m59, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455067: Sending PUBLISH to eq07-backend (d0, q1, r0, m73, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455067: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1213, rc0)
+1796455067: Received PUBACK from eq07-n2 (Mid: 59, RC:0)
+1796455067: Received PUBACK from eq07-lider-pc (Mid: 55, RC:0)
+1796455067: Received PUBACK from eq07-backend (Mid: 73, RC:0)
+1796455072: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1214, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455072: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m56, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455072: Sending PUBLISH to eq07-n2 (d0, q1, r0, m60, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455072: Sending PUBLISH to eq07-backend (d0, q1, r0, m74, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455072: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1214, rc0)
+1796455072: Received PUBACK from eq07-n2 (Mid: 60, RC:0)
+1796455072: Received PUBACK from eq07-lider-pc (Mid: 56, RC:0)
+1796455072: Received PUBACK from eq07-backend (Mid: 74, RC:0)
+1796455073: Received PINGREQ from eq07-n2
+1796455073: Sending PINGRESP to eq07-n2
+1796455074: Received PINGREQ from eq07-backend
+1796455074: Sending PINGRESP to eq07-backend
+1796455077: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1215, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455077: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m57, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455077: Sending PUBLISH to eq07-n2 (d0, q1, r0, m61, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455077: Sending PUBLISH to eq07-backend (d0, q1, r0, m75, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455077: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1215, rc0)
+1796455077: Received PUBACK from eq07-n2 (Mid: 61, RC:0)
+1796455077: Received PUBACK from eq07-lider-pc (Mid: 57, RC:0)
+1796455078: Received PUBACK from eq07-backend (Mid: 75, RC:0)
+1796455078: Received PINGREQ from eq07-lider-pc
+1796455078: Sending PINGRESP to eq07-lider-pc
+1796455082: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1216, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455082: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m58, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455082: Sending PUBLISH to eq07-n2 (d0, q1, r0, m62, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455082: Sending PUBLISH to eq07-backend (d0, q1, r0, m76, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455082: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1216, rc0)
+1796455082: Received PUBACK from eq07-lider-pc (Mid: 58, RC:0)
+1796455082: Received PUBACK from eq07-n2 (Mid: 62, RC:0)
+1796455082: Received PUBACK from eq07-backend (Mid: 76, RC:0)
+1796455087: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1217, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455087: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m59, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455087: Sending PUBLISH to eq07-n2 (d0, q1, r0, m63, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455087: Sending PUBLISH to eq07-backend (d0, q1, r0, m77, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455087: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1217, rc0)
+1796455087: Received PUBACK from eq07-n2 (Mid: 63, RC:0)
+1796455087: Received PUBACK from eq07-lider-pc (Mid: 59, RC:0)
+1796455087: Received PUBACK from eq07-backend (Mid: 77, RC:0)
+1796455088: Received PINGREQ from eq07-n2
+1796455088: Sending PINGRESP to eq07-n2
+1796455089: Received PINGREQ from eq07-backend
+1796455089: Sending PINGRESP to eq07-backend
+1796455092: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1218, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455092: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m60, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455092: Sending PUBLISH to eq07-n2 (d0, q1, r0, m64, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455092: Sending PUBLISH to eq07-backend (d0, q1, r0, m78, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455092: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1218, rc0)
+1796455092: Received PUBACK from eq07-n2 (Mid: 64, RC:0)
+1796455092: Received PUBACK from eq07-lider-pc (Mid: 60, RC:0)
+1796455092: Received PUBACK from eq07-backend (Mid: 78, RC:0)
+1796455094: Received PINGREQ from eq07-lider-pc
+1796455094: Sending PINGRESP to eq07-lider-pc
+1796455097: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1219, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455097: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m61, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455097: Sending PUBLISH to eq07-n2 (d0, q1, r0, m65, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455097: Sending PUBLISH to eq07-backend (d0, q1, r0, m79, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455097: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1219, rc0)
+1796455097: Received PUBACK from eq07-lider-pc (Mid: 61, RC:0)
+1796455097: Received PUBACK from eq07-n2 (Mid: 65, RC:0)
+1796455097: Received PUBACK from eq07-backend (Mid: 79, RC:0)
+1796455102: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1220, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455102: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m62, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455102: Sending PUBLISH to eq07-n2 (d0, q1, r0, m66, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455102: Sending PUBLISH to eq07-backend (d0, q1, r0, m80, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455102: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1220, rc0)
+1796455102: Received PUBACK from eq07-n2 (Mid: 66, RC:0)
+1796455102: Received PUBACK from eq07-lider-pc (Mid: 62, RC:0)
+1796455102: Received PUBACK from eq07-backend (Mid: 80, RC:0)
+1796455103: Received PINGREQ from eq07-n2
+1796455103: Sending PINGRESP to eq07-n2
+1796455104: Received PINGREQ from eq07-backend
+1796455104: Sending PINGRESP to eq07-backend
+1796455107: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1221, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455107: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m63, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455107: Sending PUBLISH to eq07-n2 (d0, q1, r0, m67, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455107: Sending PUBLISH to eq07-backend (d0, q1, r0, m81, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455107: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1221, rc0)
+1796455107: Received PUBACK from eq07-n2 (Mid: 67, RC:0)
+1796455107: Received PUBACK from eq07-lider-pc (Mid: 63, RC:0)
+1796455107: Received PUBACK from eq07-backend (Mid: 81, RC:0)
+1796455110: Received PINGREQ from eq07-lider-pc
+1796455110: Sending PINGRESP to eq07-lider-pc
+1796455112: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1222, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455112: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m64, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455112: Sending PUBLISH to eq07-n2 (d0, q1, r0, m68, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455112: Sending PUBLISH to eq07-backend (d0, q1, r0, m82, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455112: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1222, rc0)
+1796455112: Received PUBACK from eq07-n2 (Mid: 68, RC:0)
+1796455112: Received PUBACK from eq07-lider-pc (Mid: 64, RC:0)
+1796455112: Received PUBACK from eq07-backend (Mid: 82, RC:0)
+1796455117: Received PINGREQ from auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796455117: Sending PINGRESP to auto-DC5AA3FB-C712-6676-FDE9-4BC671085D83
+1796455118: Received PUBLISH from local.cachyos-x8664.puente-rpi (d0, q1, r0, m1223, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455118: Sending PUBLISH to eq07-lider-pc (d0, q1, r0, m65, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455118: Sending PUBLISH to eq07-n2 (d0, q1, r0, m69, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455118: Sending PUBLISH to eq07-backend (d0, q1, r0, m83, 'micro/eq07/cluster/lider', ... (62 bytes))
+1796455118: Sending PUBACK to local.cachyos-x8664.puente-rpi (m1223, rc0)
+1796455118: Received PUBACK from eq07-n2 (Mid: 69, RC:0)
+1796455118: Received PUBACK from eq07-lider-pc (Mid: 65, RC:0)
+1796455118: Received PUBACK from eq07-backend (Mid: 83, RC:0)
+1796455119: Received PINGREQ from eq07-n2
+1796455119: Sending PINGRESP to eq07-n2
+1796455120: Received PINGREQ from eq07-backend
+1796455120: Sending PINGRESP to eq07-backend

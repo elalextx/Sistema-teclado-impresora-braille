@@ -1,0 +1,37 @@
+[04:14:58.977] === 5A: ACL DENEGADA (agente -> micro/eq07/nodo/n1/telemetria) ===
+Client null sending CONNECT
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q1, r0, m1, 'micro/eq07/nodo/n1/telemetria', ... (89 bytes))
+Client null received PUBACK (Mid: 1, RC:0)
+Client null sending DISCONNECT
+
+[04:15:00.996] === 5B: ORDEN VENCIDA (id=ord-vencida-05, expira en el pasado) ===
+Client null sending CONNECT
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (106 bytes))
+Client null received PUBACK (Mid: 1, RC:0)
+Client null sending DISCONNECT
+
+[04:15:03.012] === 5C-1: ORDEN VIGENTE INICIAL (id=ord-dup-05, expira=2026-12-05T07:20:03Z) ===
+Client null sending CONNECT
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+Client null received PUBACK (Mid: 1, RC:0)
+Client null sending DISCONNECT
+
+[04:15:05.021] === 5C-2: ORDEN DUPLICADA (mismo id=ord-dup-05 vigente) ===
+Client null sending CONNECT
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q1, r0, m1, 'micro/eq07/actuador/impresora/cmd', ... (98 bytes))
+Client null received PUBACK (Mid: 1, RC:0)
+Client null sending DISCONNECT
+
+[04:15:11.035] === VERIFICACION EN LOG DEL BROKER (ACL DENIED) ===
+1796454787: Warning: File broker/acl has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 broker/acl`.
+1796454787: Plugin builtin-security has registered to receive 'acl-check' events.
+1796454898: New client connected from 127.0.0.1:44008 as auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (p4, c1, k60, u'agente').
+1796454898: Denied PUBLISH from auto-DD556C1E-7FEE-F7D7-5372-6EFF5A627F90 (d0, q1, r0, m1, 'micro/eq07/nodo/n1/telemetria', ... (89 bytes))
+1796454900: New client connected from 127.0.0.1:44018 as auto-A3742A28-807B-A658-CECE-8C8968E0CE8B (p4, c1, k60, u'agente').
+1796454903: New client connected from 127.0.0.1:44022 as auto-FAC9C62B-258C-A3CF-5411-56444051E090 (p4, c1, k60, u'agente').
+1796454905: New client connected from 127.0.0.1:44026 as auto-7F82032E-7D31-4364-4C9E-35101A05791E (p4, c1, k60, u'agente').

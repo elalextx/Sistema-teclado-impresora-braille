@@ -1,0 +1,9 @@
+[04:13:29.030] [MQTT] Nodo n2 conectado
+[04:13:29.033] [ACTUADOR] estado=libre (nodo n2 iniciado)
+[04:15:01.011] [RECHAZADO] orden vencida (ord-vencida-05, expira=2020-01-01T00:00:00Z)
+[04:15:01.013] [RECHAZADO] orden vencida (ord-vencida-05, expira=2020-01-01T00:00:00Z)
+[04:15:03.019] [ACTUADOR] estado=imprimiendo (ord-dup-05 (prueba_dup.txt))
+[04:15:03.061] [RECHAZADO] orden repetida (ord-dup-05)
+[04:15:05.031] [RECHAZADO] orden repetida (ord-dup-05)
+[04:15:05.041] [RECHAZADO] orden repetida (ord-dup-05)
+[04:15:08.021] [ACTUADOR] estado=libre (fin ord-dup-05)
