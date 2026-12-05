@@ -1,0 +1,116 @@
+[04:27:46.921] === 1. DISPARANDO WORKFLOW agente.yml EN GITHUB ACTIONS ===
+https://github.com/elalextx/Sistema-teclado-impresora-braille/actions/runs/47494169280
+[04:27:56.085] Run ID detectado: 47494169280 — esperando finalización...
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47494169280
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145593413070)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  * Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47494169280
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145593413070)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47494169280
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145593413070)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+✓ main Agente en la nube · 47494169280
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+✓ decidir in 19s (ID 145593413070)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  ✓ Ejecutar agente (reglas + sincronización Drive)
+  ✓ Run actions/upload-artifact@v6
+  ✓ Post Run actions/setup-python@v6
+  ✓ Post Run actions/checkout@v5
+  ✓ Complete job
+
+[04:28:13.905] === 2. DESCARGANDO ARTEFACTO decision-agente ===
+[04:28:16.689] decision.json encontrado en: docs/evidencias/06_condicion_agente/artefacto/decision.json
+{
+  "id": "eq07-20261205T0728",
+  "ts": "2026-12-05T07:28:02Z",
+  "actuador": "impresora",
+  "origen": "agente",
+  "expira": "2026-12-05T07:29:02Z",
+  "accion": "imprimir",
+  "archivo": "texto_braille_02a68f9d9195_corregido.txt",
+  "motivo": "texto corregido listo (1 línea(s))",
+  "modo": "reglas (fallback LLM)"
+}
+
+
+[04:28:16.694] === 3. PUBLICANDO DECISIÓN POR MQTT (usuario agente) ===
+[MQTT] Orden publicada en micro/eq07/actuador/impresora/cmd
+[MQTT] Decisión registrada en micro/eq07/agente/decision (orden publicada)
+
+[04:28:23.862] === 4. ESTADO FINAL EN BACKEND (/api/estado) ===
+{"nodos":[{"nodo":"n1","estado":"online","cambio":"2026-12-05T07:21:37Z","ultima_lectura":"2026-12-05T07:24:40Z"},{"nodo":"n2","estado":"online","cambio":"2026-12-05T07:21:53Z","ultima_lectura":null}],"lider":{"maquina":"rpi","ts":"2026-12-05T07:28:20Z"},"actuadores":[{"actuador":"impresora","estado":"libre","detalle":"fin eq07-20261205T0728","ts":"2026-12-05T07:28:21Z"}],"ultima_decision":{"ts":"2026-12-05T07:28:02Z","accion":"imprimir","motivo":"texto corregido listo (1 línea(s))","resultado":"orden publicada"},"manual_activo_hasta":null}
+
+[04:28:23.879] === 5. LOG DEL JOB EN GITHUB ACTIONS ===
+decidir	Run actions/setup-python@v6	2026-12-05T07:27:56.7532534Z   token: ***
+decidir	Instalar dependencias mínimas	2026-12-05T07:28:00.8568811Z Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+decidir	Instalar dependencias mínimas	2026-12-05T07:28:00.8594502Z   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+decidir	Instalar dependencias mínimas	2026-12-05T07:28:01.0610475Z Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+decidir	Instalar dependencias mínimas	2026-12-05T07:28:01.3719298Z Installing collected packages: typing-extensions, truststore, tqdm, pyyaml, packaging, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+decidir	Instalar dependencias mínimas	2026-12-05T07:28:02.3895212Z Successfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.0 httpx2-2.18.0 huggingface_hub-2.6.0 idna-3.21 packaging-26.4 pyyaml-6.0.4 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+decidir	Ejecutar agente (reglas + sincronización Drive)	﻿2026-12-05T07:28:02.4533118Z ##[group]Run python agente/agente.py --desde-hf
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4534163Z ^[[36;1mpython agente/agente.py --desde-hf^[[0m
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4553292Z shell: /usr/bin/bash -e {0}
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4553617Z env:
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4553893Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4554318Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4554729Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4555109Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4555486Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4555838Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4556376Z   HF_TOKEN: ***
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4556894Z   DRIVE_WEBHOOK_URL: ***
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4557218Z   DRIVE_WEBHOOK_KEY: ***
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4557474Z   LLM_API_KEY: ***
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:02.4557704Z ##[endgroup]
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:08.4796195Z [AVISO] LLM no disponible (HTTPError), pasando a modo reglas
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:08.4797223Z [DRIVE] Sincronizado (200)
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:08.4798656Z [AGENTE] (reglas (fallback LLM)) imprimir: texto corregido listo (1 línea(s))
+decidir	Ejecutar agente (reglas + sincronización Drive)	2026-12-05T07:28:08.4799443Z          archivo: texto_braille_02a68f9d9195_corregido.txt
+decidir	Run actions/upload-artifact@v6	2026-12-05T07:28:08.5187891Z   name: decision-agente
+decidir	Run actions/upload-artifact@v6	2026-12-05T07:28:08.5188296Z   path: agente/decision.json
+decidir	Run actions/upload-artifact@v6	agente/informes/
+decidir	Run actions/upload-artifact@v6	2026-12-05T07:28:09.4253742Z Artifact decision-agente.zip successfully finalized. Artifact ID 15921678855
+decidir	Run actions/upload-artifact@v6	2026-12-05T07:28:09.4254797Z Artifact decision-agente has been successfully uploaded! Final size is 736 bytes. Artifact ID is 15921678855

@@ -1,0 +1,5 @@
+[04:21:53.191] [MQTT] Nodo n2 conectado
+[04:21:53.193] [ACTUADOR] estado=libre (nodo n2 iniciado)
+[04:28:16.821] [ACTUADOR] estado=imprimiendo (eq07-20261205T0728 (texto_braille_02a68f9d9195_corregido.txt))
+[04:28:16.863] [RECHAZADO] orden repetida (eq07-20261205T0728)
+[04:28:21.823] [ACTUADOR] estado=libre (fin eq07-20261205T0728)

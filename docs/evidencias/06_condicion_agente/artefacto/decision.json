@@ -1,0 +1,11 @@
+{
+  "id": "eq07-20261205T0728",
+  "ts": "2026-12-05T07:28:02Z",
+  "actuador": "impresora",
+  "origen": "agente",
+  "expira": "2026-12-05T07:29:02Z",
+  "accion": "imprimir",
+  "archivo": "texto_braille_02a68f9d9195_corregido.txt",
+  "motivo": "texto corregido listo (1 línea(s))",
+  "modo": "reglas (fallback LLM)"
+}

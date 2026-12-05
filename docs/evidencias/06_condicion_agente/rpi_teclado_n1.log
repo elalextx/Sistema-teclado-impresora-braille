@@ -1,0 +1,19 @@
+[04:21:18.771] Corrector en la nube activo (Enter -> API LanguageTool; respaldo offline -> pyspellchecker).
+[04:21:18.775] Conectando al Arduino en /dev/ttyUSB0...
+[04:21:18.779] [MQTT] Conectado al broker
+[04:21:20.614] ¡Teclado Braille activo!
+[04:21:20.616] 
+[04:22:35.776] Patrón 101000000 -> 'k' | Texto actual: 'k'
+[04:22:36.902] Patrón 100000000 -> 'a' | Texto actual: 'ka'
+[04:22:41.060] Patrón 011100000 -> 's' | Texto actual: 'kas'
+[04:23:21.241] Patrón 100000000 -> 'a' | Texto actual: 'kasa'
+[04:23:26.668] 
+[04:23:26.671] [Línea escrita]: kasa
+[04:23:32.154]   [Nube] Línea revisada vía LanguageTool
+[04:23:32.157]   [Palabra escrita] : kasa
+[04:23:32.159]   [Sugerencia ML]   : casa
+[04:23:32.161]   Enter = aceptar | Borrar = mantener original | Espacio = repetir
+[04:24:31.180] [Línea final]: casa
+[04:24:31.183] 
+[04:24:40.191] [Guardado] 1 línea(s) en /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261205_042440.txt
+[04:26:16.122] [Nube] Revisión con BETO lista
