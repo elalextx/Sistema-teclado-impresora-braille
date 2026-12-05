@@ -1,0 +1,21 @@
+# Prueba 2: Apagado real de la máquina líder (Raspberry Pi)
+
+- **Fecha:** 2026-12-05
+- **Criterio esperado:** Failover a máquina respaldo (`pc`) en menos de 30 s, continuidad del sistema y retorno limpio del liderazgo a `rpi` sin dos líderes simultáneos.
+- **Último latido de `rpi` (prioridad 1):** `03:16:36.499` (caída de sesión SSH por `poweroff` a las `03:16:54.408`).
+- **Hora de reacción (`pc` asume liderazgo):** `03:16:52.387` (`Sin latido por 15 s -> 'pc' ASUME COMO LÍDER`).
+- **Tiempo de failover medido:** **15.89 s** (cumple < 30 s).
+- **Retorno de liderazgo:**
+  - `rpi` reconecta tras reinicio físico: `03:21:02.947`.
+  - Último latido de `pc`: `03:21:07.415`.
+  - `pc` cede el liderazgo al recibir el primer latido de `rpi`: `03:21:07.698` (`Cedo liderazgo a 'rpi' (prioridad 1)`).
+  - Nunca hubo dos líderes activos de forma simultánea.
+- **Estado del panel y actuador:**
+  - Durante la caída de `rpi`, el panel del PC mostró `Líder: pc`, `Backend ok`, `Broker conectado`, `Base ok` y `Rechazados 0`.
+  - El actuador `n2` (ejecutado en el PC) permaneció `online` y en estado seguro `libre` durante todo el incidente.
+  - Al volver `rpi`, el panel regresó a `Líder: rpi`.
+  - **Observación técnica:** durante la caída abrupta del broker de la Pi, el broker del PC conservó el último mensaje retenido `online` de `Nodo n1` hasta la reconexión del bridge, ya que el LWT de `n1` se gestiona en el broker de la Pi.
+- **Archivos adjuntos:**
+  - `rpi_lider.log`, `pc_lider.log`, `pc_actuador_n2.log`, `rpi_mosquitto.log`, `pc_mosquitto.log`, `prueba2_mqtt.log`, `hitos.log`
+  - `panel_failover_pc.png` *(captura del panel con `Líder: pc`)*
+  - `panel_retorno_rpi.png` *(captura del panel con `Líder: rpi`)*
