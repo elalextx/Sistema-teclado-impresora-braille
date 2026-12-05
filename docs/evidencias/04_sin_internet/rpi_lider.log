@@ -1,0 +1,476 @@
+[03:41:40.153] [CLÚSTER] rpi (prioridad 1) conectado
+[03:41:44.926] [LÍDER] rpi -> latido enviado
+[03:41:44.928] [LÍDER] Exportando texto_braille_20261204_210013.txt a Hugging Face...
+[03:41:48.622] No files have been modified since last commit. Skipping to prevent empty commit.
+[03:41:48.930] Listo: /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261204_210013.txt subido a elAlexTx/braille-texto/entrada/texto.txt
+[03:41:54.459] [LÍDER] rpi -> latido enviado
+[03:41:59.687] [LÍDER] rpi -> latido enviado
+[03:42:04.493] [LÍDER] rpi -> latido enviado
+[03:42:09.426] [LÍDER] rpi -> latido enviado
+[03:42:14.529] [LÍDER] rpi -> latido enviado
+[03:42:19.649] [LÍDER] rpi -> latido enviado
+[03:42:24.439] [LÍDER] rpi -> latido enviado
+[03:42:29.479] [LÍDER] rpi -> latido enviado
+[03:42:34.438] [LÍDER] rpi -> latido enviado
+[03:42:39.515] [LÍDER] rpi -> latido enviado
+[03:42:44.533] [LÍDER] rpi -> latido enviado
+[03:42:49.659] [LÍDER] rpi -> latido enviado
+[03:42:54.466] [LÍDER] rpi -> latido enviado
+[03:42:59.489] [LÍDER] rpi -> latido enviado
+[03:43:04.502] [LÍDER] rpi -> latido enviado
+[03:43:09.518] [LÍDER] rpi -> latido enviado
+[03:43:14.541] [LÍDER] rpi -> latido enviado
+[03:43:19.554] [LÍDER] rpi -> latido enviado
+[03:43:24.470] [LÍDER] rpi -> latido enviado
+[03:43:29.486] [LÍDER] rpi -> latido enviado
+[03:43:34.510] [LÍDER] rpi -> latido enviado
+[03:43:39.523] [LÍDER] rpi -> latido enviado
+[03:43:44.643] [LÍDER] rpi -> latido enviado
+[03:43:49.468] [LÍDER] rpi -> latido enviado
+[03:43:54.513] [LÍDER] rpi -> latido enviado
+[03:43:59.491] [LÍDER] rpi -> latido enviado
+[03:44:04.718] [LÍDER] rpi -> latido enviado
+[03:44:09.527] [LÍDER] rpi -> latido enviado
+[03:44:14.650] [LÍDER] rpi -> latido enviado
+[03:44:19.562] [LÍDER] rpi -> latido enviado
+[03:44:24.579] [LÍDER] rpi -> latido enviado
+[03:44:29.598] [LÍDER] rpi -> latido enviado
+[03:44:34.513] [LÍDER] rpi -> latido enviado
+[03:44:39.530] [LÍDER] rpi -> latido enviado
+[03:44:44.548] [LÍDER] rpi -> latido enviado
+[03:44:49.566] [LÍDER] rpi -> latido enviado
+[03:44:54.583] [LÍDER] rpi -> latido enviado
+[03:44:59.601] [LÍDER] rpi -> latido enviado
+[03:45:04.494] [LÍDER] rpi -> latido enviado
+[03:45:09.635] [LÍDER] rpi -> latido enviado
+[03:45:14.552] [LÍDER] rpi -> latido enviado
+[03:45:19.569] [LÍDER] rpi -> latido enviado
+[03:45:24.587] [LÍDER] rpi -> latido enviado
+[03:45:29.499] [LÍDER] rpi -> latido enviado
+[03:45:34.520] [LÍDER] rpi -> latido enviado
+[03:45:39.538] [LÍDER] rpi -> latido enviado
+[03:45:44.555] [LÍDER] rpi -> latido enviado
+[03:45:49.574] [LÍDER] rpi -> latido enviado
+[03:45:54.898] [LÍDER] rpi -> latido enviado
+[03:45:59.814] [LÍDER] rpi -> latido enviado
+[03:46:04.731] [LÍDER] rpi -> latido enviado
+[03:46:09.644] [LÍDER] rpi -> latido enviado
+[03:46:14.612] [LÍDER] rpi -> latido enviado
+[03:46:19.576] [LÍDER] rpi -> latido enviado
+[03:46:24.595] [LÍDER] rpi -> latido enviado
+[03:46:29.713] [LÍDER] rpi -> latido enviado
+[03:46:34.630] [LÍDER] rpi -> latido enviado
+[03:46:39.546] [LÍDER] rpi -> latido enviado
+[03:46:44.770] [LÍDER] rpi -> latido enviado
+[03:46:49.536] [LÍDER] rpi -> latido enviado
+[03:46:54.598] [LÍDER] rpi -> latido enviado
+[03:46:59.615] [LÍDER] rpi -> latido enviado
+[03:47:04.633] [LÍDER] rpi -> latido enviado
+[03:47:09.759] [LÍDER] rpi -> latido enviado
+[03:47:14.668] [LÍDER] rpi -> latido enviado
+[03:47:19.545] [LÍDER] rpi -> latido enviado
+[03:47:24.601] [LÍDER] rpi -> latido enviado
+[03:47:29.727] [LÍDER] rpi -> latido enviado
+[03:47:34.547] [LÍDER] rpi -> latido enviado
+[03:47:39.762] [LÍDER] rpi -> latido enviado
+[03:47:44.574] [LÍDER] rpi -> latido enviado
+[03:47:49.588] [LÍDER] rpi -> latido enviado
+[03:47:54.816] [LÍDER] rpi -> latido enviado
+[03:47:59.731] [LÍDER] rpi -> latido enviado
+[03:48:04.561] [LÍDER] rpi -> latido enviado
+[03:48:09.761] [LÍDER] rpi -> latido enviado
+[03:48:14.577] [LÍDER] rpi -> latido enviado
+[03:48:19.590] [LÍDER] rpi -> latido enviado
+[03:48:24.565] [LÍDER] rpi -> latido enviado
+[03:48:29.729] [LÍDER] rpi -> latido enviado
+[03:48:34.642] [LÍDER] rpi -> latido enviado
+[03:48:39.869] [LÍDER] rpi -> latido enviado
+[03:48:44.577] [LÍDER] rpi -> latido enviado
+[03:48:49.600] [LÍDER] rpi -> latido enviado
+[03:48:54.611] [LÍDER] rpi -> latido enviado
+[03:48:59.732] [LÍDER] rpi -> latido enviado
+[03:49:04.581] [LÍDER] rpi -> latido enviado
+[03:49:09.665] [LÍDER] rpi -> latido enviado
+[03:49:14.682] [LÍDER] rpi -> latido enviado
+[03:49:19.615] [LÍDER] rpi -> latido enviado
+[03:49:24.615] [LÍDER] rpi -> latido enviado
+[03:49:29.610] [LÍDER] rpi -> latido enviado
+[03:49:34.650] [LÍDER] rpi -> latido enviado
+[03:49:39.668] [LÍDER] rpi -> latido enviado
+[03:49:44.685] [LÍDER] rpi -> latido enviado
+[03:49:49.914] [LÍDER] rpi -> latido enviado
+[03:49:54.619] [LÍDER] rpi -> latido enviado
+[03:49:59.636] [LÍDER] rpi -> latido enviado
+[03:50:04.756] [LÍDER] rpi -> latido enviado
+[03:50:09.882] [LÍDER] rpi -> latido enviado
+[03:50:14.690] [LÍDER] rpi -> latido enviado
+[03:50:19.707] [LÍDER] rpi -> latido enviado
+[03:50:24.730] [LÍDER] rpi -> latido enviado
+[03:50:29.639] [LÍDER] rpi -> latido enviado
+[03:50:34.867] [LÍDER] rpi -> latido enviado
+[03:50:39.777] [LÍDER] rpi -> latido enviado
+[03:50:44.691] [LÍDER] rpi -> latido enviado
+[03:50:49.710] [LÍDER] rpi -> latido enviado
+[03:50:54.620] [LÍDER] rpi -> latido enviado
+[03:50:59.745] [LÍDER] rpi -> latido enviado
+[03:51:04.661] [LÍDER] rpi -> latido enviado
+[03:51:09.666] [LÍDER] rpi -> latido enviado
+[03:51:14.696] [LÍDER] rpi -> latido enviado
+[03:51:19.713] [LÍDER] rpi -> latido enviado
+[03:51:24.731] [LÍDER] rpi -> latido enviado
+[03:51:29.646] [LÍDER] rpi -> latido enviado
+[03:51:34.701] [LÍDER] rpi -> latido enviado
+[03:51:39.682] [LÍDER] rpi -> latido enviado
+[03:51:44.699] [LÍDER] rpi -> latido enviado
+[03:51:49.825] [LÍDER] rpi -> latido enviado
+[03:51:49.827] [LÍDER] Exportando texto_braille_20261205_034957.txt a Hugging Face...
+[03:51:53.300] No files have been modified since last commit. Skipping to prevent empty commit.
+[03:51:53.714] Listo: /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261205_034957.txt subido a elAlexTx/braille-texto/entrada/texto.txt
+[03:51:59.240] [LÍDER] rpi -> latido enviado
+[03:52:04.158] [LÍDER] rpi -> latido enviado
+[03:52:09.173] [LÍDER] rpi -> latido enviado
+[03:52:14.140] [LÍDER] rpi -> latido enviado
+[03:52:19.209] [LÍDER] rpi -> latido enviado
+[03:52:24.225] [LÍDER] rpi -> latido enviado
+[03:52:29.243] [LÍDER] rpi -> latido enviado
+[03:52:34.145] [LÍDER] rpi -> latido enviado
+[03:52:39.181] [LÍDER] rpi -> latido enviado
+[03:52:44.153] [LÍDER] rpi -> latido enviado
+[03:52:49.419] [LÍDER] rpi -> latido enviado
+[03:52:54.201] [LÍDER] rpi -> latido enviado
+[03:52:59.246] [LÍDER] rpi -> latido enviado
+[03:53:04.158] [LÍDER] rpi -> latido enviado
+[03:53:09.179] [LÍDER] rpi -> latido enviado
+[03:53:14.169] [LÍDER] rpi -> latido enviado
+[03:53:19.214] [LÍDER] rpi -> latido enviado
+[03:53:24.231] [LÍDER] rpi -> latido enviado
+[03:53:29.249] [LÍDER] rpi -> latido enviado
+[03:53:34.266] [LÍDER] rpi -> latido enviado
+[03:53:39.187] [LÍDER] rpi -> latido enviado
+[03:53:44.187] [LÍDER] rpi -> latido enviado
+[03:53:49.224] [LÍDER] rpi -> latido enviado
+[03:53:54.235] [LÍDER] rpi -> latido enviado
+[03:53:59.236] [LÍDER] rpi -> latido enviado
+[03:54:04.177] [LÍDER] rpi -> latido enviado
+[03:54:09.287] [LÍDER] rpi -> latido enviado
+[03:54:14.204] [LÍDER] rpi -> latido enviado
+[03:54:19.426] [LÍDER] rpi -> latido enviado
+[03:54:24.186] [LÍDER] rpi -> latido enviado
+[03:54:29.360] [LÍDER] rpi -> latido enviado
+[03:54:34.484] [LÍDER] rpi -> latido enviado
+[03:54:39.292] [LÍDER] rpi -> latido enviado
+[03:54:44.207] [LÍDER] rpi -> latido enviado
+[03:54:49.224] [LÍDER] rpi -> latido enviado
+[03:54:54.202] [LÍDER] rpi -> latido enviado
+[03:54:59.465] [LÍDER] rpi -> latido enviado
+[03:55:04.277] [LÍDER] rpi -> latido enviado
+[03:55:09.295] [LÍDER] rpi -> latido enviado
+[03:55:14.311] [LÍDER] rpi -> latido enviado
+[03:55:19.228] [LÍDER] rpi -> latido enviado
+[03:55:24.246] [LÍDER] rpi -> latido enviado
+[03:55:29.367] [LÍDER] rpi -> latido enviado
+[03:55:34.279] [LÍDER] rpi -> latido enviado
+[03:55:39.296] [LÍDER] rpi -> latido enviado
+[03:55:44.314] [LÍDER] rpi -> latido enviado
+[03:55:49.230] [LÍDER] rpi -> latido enviado
+[03:55:54.248] [LÍDER] rpi -> latido enviado
+[03:55:59.373] [LÍDER] rpi -> latido enviado
+[03:56:04.283] [LÍDER] rpi -> latido enviado
+[03:56:09.301] [LÍDER] rpi -> latido enviado
+[03:56:14.318] [LÍDER] rpi -> latido enviado
+[03:56:19.280] [LÍDER] rpi -> latido enviado
+[03:56:24.252] [LÍDER] rpi -> latido enviado
+[03:56:29.269] [LÍDER] rpi -> latido enviado
+[03:56:34.286] [LÍDER] rpi -> latido enviado
+[03:56:39.407] [LÍDER] rpi -> latido enviado
+[03:56:44.279] [LÍDER] rpi -> latido enviado
+[03:56:49.339] [LÍDER] rpi -> latido enviado
+[03:56:54.255] [LÍDER] rpi -> latido enviado
+[03:56:59.273] [LÍDER] rpi -> latido enviado
+[03:57:04.275] [LÍDER] rpi -> latido enviado
+[03:57:09.307] [LÍDER] rpi -> latido enviado
+[03:57:14.280] [LÍDER] rpi -> latido enviado
+[03:57:19.548] [LÍDER] rpi -> latido enviado
+[03:57:24.258] [LÍDER] rpi -> latido enviado
+[03:57:29.380] [LÍDER] rpi -> latido enviado
+[03:57:34.292] [LÍDER] rpi -> latido enviado
+[03:57:39.310] [LÍDER] rpi -> latido enviado
+[03:57:44.327] [LÍDER] rpi -> latido enviado
+[03:57:49.345] [LÍDER] rpi -> latido enviado
+[03:57:54.363] [LÍDER] rpi -> latido enviado
+[03:57:59.277] [LÍDER] rpi -> latido enviado
+[03:58:04.295] [LÍDER] rpi -> latido enviado
+[03:58:09.313] [LÍDER] rpi -> latido enviado
+[03:58:14.331] [LÍDER] rpi -> latido enviado
+[03:58:19.347] [LÍDER] rpi -> latido enviado
+[03:58:24.367] [LÍDER] rpi -> latido enviado
+[03:58:29.492] [LÍDER] rpi -> latido enviado
+[03:58:34.298] [LÍDER] rpi -> latido enviado
+[03:58:39.323] [LÍDER] rpi -> latido enviado
+[03:58:44.270] [LÍDER] rpi -> latido enviado
+[03:58:49.266] [LÍDER] rpi -> latido enviado
+[03:58:54.276] [LÍDER] rpi -> latido enviado
+[03:58:59.346] [LÍDER] rpi -> latido enviado
+[03:59:04.301] [LÍDER] rpi -> latido enviado
+[03:59:09.304] [LÍDER] rpi -> latido enviado
+[03:59:14.336] [LÍDER] rpi -> latido enviado
+[03:59:19.304] [LÍDER] rpi -> latido enviado
+[03:59:24.404] [LÍDER] rpi -> latido enviado
+[03:59:29.288] [LÍDER] rpi -> latido enviado
+[03:59:34.305] [LÍDER] rpi -> latido enviado
+[03:59:39.322] [LÍDER] rpi -> latido enviado
+[03:59:44.340] [LÍDER] rpi -> latido enviado
+[03:59:49.466] [LÍDER] rpi -> latido enviado
+[03:59:54.376] [LÍDER] rpi -> latido enviado
+[03:59:59.392] [LÍDER] rpi -> latido enviado
+[04:00:04.307] [LÍDER] rpi -> latido enviado
+[04:00:09.325] [LÍDER] rpi -> latido enviado
+[04:00:14.343] [LÍDER] rpi -> latido enviado
+[04:00:19.362] [LÍDER] rpi -> latido enviado
+[04:00:24.379] [LÍDER] rpi -> latido enviado
+[04:00:29.396] [LÍDER] rpi -> latido enviado
+[04:00:34.413] [LÍDER] rpi -> latido enviado
+[04:00:39.328] [LÍDER] rpi -> latido enviado
+[04:00:44.346] [LÍDER] rpi -> latido enviado
+[04:00:49.364] [LÍDER] rpi -> latido enviado
+[04:00:54.381] [LÍDER] rpi -> latido enviado
+[04:00:59.399] [LÍDER] rpi -> latido enviado
+[04:01:04.416] [LÍDER] rpi -> latido enviado
+[04:01:09.331] [LÍDER] rpi -> latido enviado
+[04:01:14.349] [LÍDER] rpi -> latido enviado
+[04:01:19.367] [LÍDER] rpi -> latido enviado
+[04:01:24.384] [LÍDER] rpi -> latido enviado
+[04:01:29.401] [LÍDER] rpi -> latido enviado
+[04:01:34.419] [LÍDER] rpi -> latido enviado
+[04:01:39.437] [LÍDER] rpi -> latido enviado
+[04:01:44.352] [LÍDER] rpi -> latido enviado
+[04:01:49.370] [LÍDER] rpi -> latido enviado
+[04:01:54.387] [LÍDER] rpi -> latido enviado
+[04:01:54.388] [LÍDER] Exportando texto_braille_20261205_035735.txt a Hugging Face...
+[04:01:57.772] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:01:57.775] Retrying in 1s [Retry 1/5].
+[04:01:58.893] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:01:58.895] Retrying in 2s [Retry 2/5].
+[04:02:01.043] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:02:01.045] Retrying in 4s [Retry 3/5].
+[04:02:05.241] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:02:05.244] Retrying in 8s [Retry 4/5].
+[04:02:13.536] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:02:13.539] Retrying in 8s [Retry 5/5].
+[04:02:21.524] '[Errno 113] No route to host' thrown while requesting POST https://huggingface.co/api/datasets/elAlexTx/braille-texto/preupload/main
+[04:02:22.035] Traceback (most recent call last):
+[04:02:22.037]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+[04:02:22.039]     yield
+[04:02:22.041]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_transports/default.py", line 246, in handle_request
+[04:02:22.043]     resp = self._pool.handle_request(req)
+[04:02:22.044]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_sync/connection_pool.py", line 251, in handle_request
+[04:02:22.046]     raise exc from None
+[04:02:22.048]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_sync/connection_pool.py", line 233, in handle_request
+[04:02:22.049]     response = connection.handle_request(pool_request.request)
+[04:02:22.050]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_sync/connection.py", line 96, in handle_request
+[04:02:22.051]     raise exc
+[04:02:22.053]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_sync/connection.py", line 76, in handle_request
+[04:02:22.055]     stream = self._connect(request)
+[04:02:22.056]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_sync/connection.py", line 119, in _connect
+[04:02:22.057]     stream = self._network_backend.connect_tcp(**kwargs)
+[04:02:22.058]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_backends/sync.py", line 204, in connect_tcp
+[04:02:22.060]     with map_exceptions(exc_map):
+[04:02:22.061]          ~~~~~~~~~~~~~~^^^^^^^^^
+[04:02:22.063]   File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+[04:02:22.065]     self.gen.throw(value)
+[04:02:22.066]     ~~~~~~~~~~~~~~^^^^^^^
+[04:02:22.068]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+[04:02:22.069]     raise to_exc(exc) from exc
+[04:02:22.070] httpcore2.ConnectError: [Errno 113] No route to host
+[04:02:22.072] 
+[04:02:22.073] The above exception was the direct cause of the following exception:
+[04:02:22.075] 
+[04:02:22.077] Traceback (most recent call last):
+[04:02:22.138]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/modelo/subir_texto.py", line 45, in <module>
+[04:02:22.141]     main()
+[04:02:22.143]     ~~~~^^
+[04:02:22.146]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/modelo/subir_texto.py", line 34, in main
+[04:02:22.148]     HfApi(token=token).upload_file(
+[04:02:22.150]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[04:02:22.153]         path_or_fileobj=str(archivo),
+[04:02:22.156]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.159]     ...<3 lines>...
+[04:02:22.162]         commit_message="Texto nuevo desde el líder",
+[04:02:22.165]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.167]     )
+[04:02:22.168]     ^
+[04:02:22.172]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+[04:02:22.174]     return fn(*args, **kwargs)
+[04:02:22.177]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 2196, in _inner
+[04:02:22.180]     return fn(self, *args, **kwargs)
+[04:02:22.182]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 6030, in upload_file
+[04:02:22.185]     return self.create_commit(
+[04:02:22.188]            ~~~~~~~~~~~~~~~~~~^
+[04:02:22.190]         repo_id=repo_id,
+[04:02:22.192]         ^^^^^^^^^^^^^^^^
+[04:02:22.195]     ...<8 lines>...
+[04:02:22.198]         parent_commit=parent_commit,
+[04:02:22.200]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.203]     )
+[04:02:22.207]     ^
+[04:02:22.210]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+[04:02:22.212]     return fn(*args, **kwargs)
+[04:02:22.215]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 2196, in _inner
+[04:02:22.219]     return fn(self, *args, **kwargs)
+[04:02:22.221]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 5473, in create_commit
+[04:02:22.223]     self.preupload_lfs_files(
+[04:02:22.224]     ~~~~~~~~~~~~~~~~~~~~~~~~^
+[04:02:22.226]         repo_id=repo_id,
+[04:02:22.228]         ^^^^^^^^^^^^^^^^
+[04:02:22.231]     ...<6 lines>...
+[04:02:22.234]         free_memory=False,  # do not remove `CommitOperationAdd.path_or_fileobj` on LFS files for "normal" users
+[04:02:22.237]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.239]     )
+[04:02:22.242]     ^
+[04:02:22.244]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 5697, in preupload_lfs_files
+[04:02:22.246]     _fetch_upload_modes(
+[04:02:22.248]     ~~~~~~~~~~~~~~~~~~~^
+[04:02:22.250]         additions=additions_no_upload_mode,
+[04:02:22.252]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.254]     ...<6 lines>...
+[04:02:22.256]         gitignore_content=gitignore_content,
+[04:02:22.258]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.260]     )
+[04:02:22.262]     ^
+[04:02:22.264]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+[04:02:22.266]     return fn(*args, **kwargs)
+[04:02:22.269]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/_commit_api.py", line 762, in _fetch_upload_modes
+[04:02:22.271]     resp = http_backoff(
+[04:02:22.272]         "POST",
+[04:02:22.274]     ...<3 lines>...
+[04:02:22.276]         params={"create_pr": "1"} if create_pr else None,
+[04:02:22.277]     )
+[04:02:22.279]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 643, in http_backoff
+[04:02:22.281]     return next(
+[04:02:22.282]         _http_backoff_base(
+[04:02:22.284]     ...<9 lines>...
+[04:02:22.285]         )
+[04:02:22.287]     )
+[04:02:22.289]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 563, in _http_backoff_base
+[04:02:22.290]     raise err
+[04:02:22.292]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 548, in _http_backoff_base
+[04:02:22.294]     response = client.request(method=method, url=url, **kwargs)
+[04:02:22.295]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_client.py", line 794, in request
+[04:02:22.297]     return self.send(request, auth=auth, follow_redirects=follow_redirects)
+[04:02:22.299]            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[04:02:22.300]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_client.py", line 977, in send
+[04:02:22.302]     response = self._send_handling_auth(
+[04:02:22.303]         request,
+[04:02:22.304]     ...<2 lines>...
+[04:02:22.307]         history=[],
+[04:02:22.309]     )
+[04:02:22.312]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_client.py", line 1005, in _send_handling_auth
+[04:02:22.314]     response = self._send_handling_redirects(
+[04:02:22.316]         request,
+[04:02:22.318]         follow_redirects=follow_redirects,
+[04:02:22.320]         history=history,
+[04:02:22.322]     )
+[04:02:22.324]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_client.py", line 1040, in _send_handling_redirects
+[04:02:22.326]     response = self._send_single_request(request)
+[04:02:22.328]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_client.py", line 1073, in _send_single_request
+[04:02:22.329]     response = transport.handle_request(request)
+[04:02:22.332]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+[04:02:22.333]     with map_httpcore_exceptions():
+[04:02:22.336]          ~~~~~~~~~~~~~~~~~~~~~~~^^
+[04:02:22.337]   File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+[04:02:22.339]     self.gen.throw(value)
+[04:02:22.342]     ~~~~~~~~~~~~~~^^^^^^^
+[04:02:22.344]   File "/home/jbarrera04/Sistema-teclado-impresora-braille/.venv/lib/python3.13/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+[04:02:22.346]     raise mapped_exc(message) from exc
+[04:02:22.349] httpx2.ConnectError: [Errno 113] No route to host
+[04:02:27.872] [LÍDER] rpi -> latido enviado
+[04:02:32.891] [LÍDER] rpi -> latido enviado
+[04:02:38.010] [LÍDER] rpi -> latido enviado
+[04:02:43.233] [LÍDER] rpi -> latido enviado
+[04:02:47.855] [LÍDER] rpi -> latido enviado
+[04:02:52.857] [LÍDER] rpi -> latido enviado
+[04:02:57.983] [LÍDER] rpi -> latido enviado
+[04:03:02.893] [LÍDER] rpi -> latido enviado
+[04:03:08.012] [LÍDER] rpi -> latido enviado
+[04:03:12.928] [LÍDER] rpi -> latido enviado
+[04:03:18.048] [LÍDER] rpi -> latido enviado
+[04:03:22.963] [LÍDER] rpi -> latido enviado
+[04:03:27.981] [LÍDER] rpi -> latido enviado
+[04:03:33.107] [LÍDER] rpi -> latido enviado
+[04:03:37.914] [LÍDER] rpi -> latido enviado
+[04:03:42.932] [LÍDER] rpi -> latido enviado
+[04:03:48.052] [LÍDER] rpi -> latido enviado
+[04:03:52.966] [LÍDER] rpi -> latido enviado
+[04:03:57.990] [LÍDER] rpi -> latido enviado
+[04:04:03.002] [LÍDER] rpi -> latido enviado
+[04:04:07.921] [LÍDER] rpi -> latido enviado
+[04:04:12.935] [LÍDER] rpi -> latido enviado
+[04:04:17.952] [LÍDER] rpi -> latido enviado
+[04:04:22.969] [LÍDER] rpi -> latido enviado
+[04:04:27.988] [LÍDER] rpi -> latido enviado
+[04:04:32.902] [LÍDER] rpi -> latido enviado
+[04:04:37.921] [LÍDER] rpi -> latido enviado
+[04:04:42.938] [LÍDER] rpi -> latido enviado
+[04:04:47.956] [LÍDER] rpi -> latido enviado
+[04:04:52.889] [LÍDER] rpi -> latido enviado
+[04:04:57.893] [LÍDER] rpi -> latido enviado
+[04:05:03.008] [LÍDER] rpi -> latido enviado
+[04:05:08.133] [LÍDER] rpi -> latido enviado
+[04:05:12.941] [LÍDER] rpi -> latido enviado
+[04:05:18.061] [LÍDER] rpi -> latido enviado
+[04:05:22.975] [LÍDER] rpi -> latido enviado
+[04:05:28.101] [LÍDER] rpi -> latido enviado
+[04:05:33.012] [LÍDER] rpi -> latido enviado
+[04:05:37.926] [LÍDER] rpi -> latido enviado
+[04:05:43.148] [LÍDER] rpi -> latido enviado
+[04:05:48.064] [LÍDER] rpi -> latido enviado
+[04:05:52.932] [LÍDER] rpi -> latido enviado
+[04:05:58.002] [LÍDER] rpi -> latido enviado
+[04:06:03.013] [LÍDER] rpi -> latido enviado
+[04:06:07.934] [LÍDER] rpi -> latido enviado
+[04:06:12.946] [LÍDER] rpi -> latido enviado
+[04:06:18.169] [LÍDER] rpi -> latido enviado
+[04:06:23.045] [LÍDER] rpi -> latido enviado
+[04:06:28.004] [LÍDER] rpi -> latido enviado
+[04:06:32.929] [LÍDER] rpi -> latido enviado
+[04:06:38.038] [LÍDER] rpi -> latido enviado
+[04:06:42.934] [LÍDER] rpi -> latido enviado
+[04:06:47.935] [LÍDER] rpi -> latido enviado
+[04:06:52.984] [LÍDER] rpi -> latido enviado
+[04:06:58.007] [LÍDER] rpi -> latido enviado
+[04:07:02.963] [LÍDER] rpi -> latido enviado
+[04:07:07.950] [LÍDER] rpi -> latido enviado
+[04:07:12.952] [LÍDER] rpi -> latido enviado
+[04:07:17.970] [LÍDER] rpi -> latido enviado
+[04:07:22.988] [LÍDER] rpi -> latido enviado
+[04:07:27.948] [LÍDER] rpi -> latido enviado
+[04:07:32.946] [LÍDER] rpi -> latido enviado
+[04:07:37.955] [LÍDER] rpi -> latido enviado
+[04:07:43.058] [LÍDER] rpi -> latido enviado
+[04:07:47.959] [LÍDER] rpi -> latido enviado
+[04:07:52.990] [LÍDER] rpi -> latido enviado
+[04:07:58.009] [LÍDER] rpi -> latido enviado
+[04:08:02.962] [LÍDER] rpi -> latido enviado
+[04:08:07.965] [LÍDER] rpi -> latido enviado
+[04:08:12.967] [LÍDER] rpi -> latido enviado
+[04:08:18.078] [LÍDER] rpi -> latido enviado
+[04:08:22.969] [LÍDER] rpi -> latido enviado
+[04:08:28.154] [LÍDER] rpi -> latido enviado
+[04:08:33.029] [LÍDER] rpi -> latido enviado
+[04:08:38.035] [LÍDER] rpi -> latido enviado
+[04:08:43.070] [LÍDER] rpi -> latido enviado
+[04:08:47.984] [LÍDER] rpi -> latido enviado
+[04:08:53.104] [LÍDER] rpi -> latido enviado
+[04:08:57.982] [LÍDER] rpi -> latido enviado
+[04:09:02.981] [LÍDER] rpi -> latido enviado
+[04:09:07.983] [LÍDER] rpi -> latido enviado
+[04:09:13.067] [LÍDER] rpi -> latido enviado
+[04:09:18.084] [LÍDER] rpi -> latido enviado
+[04:09:23.005] [LÍDER] rpi -> latido enviado
+[04:09:28.121] [LÍDER] rpi -> latido enviado
+[04:09:33.343] [LÍDER] rpi -> latido enviado
+[04:09:38.171] [LÍDER] rpi -> latido enviado
+[04:09:42.993] [LÍDER] rpi -> latido enviado
+[04:09:48.155] [LÍDER] rpi -> latido enviado
+[04:09:53.007] [LÍDER] rpi -> latido enviado
+[04:09:58.056] [LÍDER] rpi -> latido enviado

@@ -1,0 +1,7 @@
+[03:42:27.417] [CLÚSTER] pc (prioridad 2) conectado
+[04:02:12.453] [CLÚSTER] Sin latido por 18 s -> 'pc' ASUME COMO LÍDER
+[04:02:12.455] [LÍDER] pc -> latido enviado
+[04:02:17.454] [LÍDER] pc -> latido enviado
+[04:02:22.456] [LÍDER] pc -> latido enviado
+[04:02:27.455] [LÍDER] pc -> latido enviado
+[04:02:27.873] [CLÚSTER] Cedo liderazgo a 'rpi' (prioridad 1)

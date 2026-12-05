@@ -1,0 +1,7 @@
+[04:04:15.175] VERIFICACION SIN INTERNET (IPv4 + IPv6 BLOQUEADOS, LAN ACTIVA)
+--- Ping PC a 1.1.1.1 ---
+ping: connect: No existe ninguna ruta hasta el `host'
+--- Ping RPi a 1.1.1.1 ---
+ping: connect: No existe ninguna ruta hasta el `host'
+--- API local PC ---
+{"nodos":[{"nodo":"n1","estado":"online","cambio":"2026-12-05T06:42:19Z","ultima_lectura":"2026-12-05T06:57:35Z"},{"nodo":"n2","estado":"online","cambio":"2026-12-05T06:42:35Z","ultima_lectura":null}],"lider":{"maquina":"rpi","ts":"2026-12-05T07:04:12Z"},"actuadores":[{"actuador":"impresora","estado":"libre","detalle":"nodo n2 iniciado","ts":"2026-12-05T06:42:35Z"}],"ultima_decision":{"ts":"2026-12-04T18:25:54Z","accion":"imprimir","motivo":"texto corregido listo (1 línea(s))","resultado":"orden publicada"},"manual_activo_hasta":null}

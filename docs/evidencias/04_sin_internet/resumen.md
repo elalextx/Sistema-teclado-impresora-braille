@@ -1,0 +1,22 @@
+# Prueba 4: Corte de internet manteniendo red local
+
+- **Fecha:** 2026-12-05
+- **Criterio esperado:** Sin acceso a internet, `Enter` debe caer al corrector offline `pyspellchecker`, `FINALIZAR` debe caer a `corrector_local.py` ("Revisión local lista"), y el panel junto al actuador deben seguir operando en la red local.
+- **Verificación de corte de internet (`04:04:15.175`):**
+  - Bloqueo de ruta hacia internet (IPv4 e IPv6) en PC y Raspberry Pi manteniendo intacta la LAN `192.168.100.0/24`.
+  - `ping 1.1.1.1` falló en ambas máquinas (`No existe ninguna ruta hasta el 'host'`).
+  - API local (`/api/estado`) siguió respondiendo con `Líder: rpi`, `Nodo n1: online`, `Nodo n2: online` y `Actuador impresora: libre`.
+- **Respaldo offline en `Enter` (`pyspellchecker`):**
+  - `04:04:35.975`–`04:04:44.371`: escritura física en Braille de `kasa`.
+  - `04:05:36.121`: pulsación de `Enter`.
+  - `04:05:42.842`: fallo controlado de LanguageTool (`<urlopen error [Errno 113] No route to host>`) y cambio automático a `pyspellchecker`, sugiriendo `casa` (aceptada a las `04:06:02.713`).
+- **Respaldo offline en `FINALIZAR` (`corrector_local.py`):**
+  - Al pulsar `FINALIZAR` sin acceso a la nube, el sistema guardó el texto local y ejecutó `corrector_local.py` (`03:50:31.379`: `[Local] Sin nube: revisión por reglas lista`), generando el archivo `texto_braille_20261205_034957_corregido.txt`.
+- **Operación local continua:**
+  - El panel web, la telemetría MQTT vía bridge SSH y el actuador `n2` continuaron operativos sin internet (`Backend ok`, `Broker conectado`, `Base ok`, `Líder: rpi`, `Rechazados 0`).
+- **Limitación documentada sobre el agente IA:**
+  - El agente de decisión (`agente.yml`) se ejecuta en GitHub Actions y depende de conectividad hacia GitHub, Hugging Face, la API del LLM y Google Drive. Durante un corte total de internet el agente no ejecuta ni almacena decisiones en caché local; el sistema mantiene operación local completa (escritura, corrección offline, registro en base local y control manual del actuador) y retoma la sincronización en la nube una vez restablecida la conexión.
+- **Archivos adjuntos:**
+  - `hitos.log`, `rpi_teclado_n1.log`, `rpi_mosquitto.log`, `pc_mosquitto.log`, `rpi_lider.log`, `pc_lider.log`, `pc_actuador_n2.log`
+  - `texto_braille_20261205_034957.txt`, `texto_braille_20261205_034957_corregido.txt`, `texto_braille_20261205_040612.txt`
+  - `panel_y_offline.png` *(captura del panel)*

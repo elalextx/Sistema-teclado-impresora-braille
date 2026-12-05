@@ -1,0 +1,47 @@
+[03:41:50.364] Corrector en la nube activo (Enter -> API LanguageTool; respaldo offline -> pyspellchecker).
+[03:41:50.366] Conectando al Arduino en /dev/ttyUSB0...
+[03:41:50.369] [MQTT] Conectado al broker
+[03:41:52.308] ¡Teclado Braille activo!
+[03:41:52.312] 
+[03:47:44.183] Patrón 101000000 -> 'k' | Texto actual: 'k'
+[03:47:46.106] Patrón 100000000 -> 'a' | Texto actual: 'ka'
+[03:47:50.407] Patrón 011100000 -> 's' | Texto actual: 'kas'
+[03:47:53.792] Patrón 100000000 -> 'a' | Texto actual: 'kasa'
+[03:49:02.808] 
+[03:49:02.810] [Línea escrita]: kasa
+[03:49:12.122]   [Nube] Línea revisada vía LanguageTool
+[03:49:12.124]   [Palabra escrita] : kasa
+[03:49:12.126]   [Sugerencia ML]   : casa
+[03:49:12.128]   Enter = aceptar | Borrar = mantener original | Espacio = repetir
+[03:49:57.791] [Línea final]: casa
+[03:49:57.793] 
+[03:49:57.795] [Guardado] 1 línea(s) en /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261205_034957.txt
+[03:50:31.379] [Local] Sin nube: revisión por reglas lista
+[03:56:00.910] Patrón 101000000 -> 'k' | Texto actual: 'k'
+[03:56:02.030] Patrón 100000000 -> 'a' | Texto actual: 'ka'
+[03:56:05.819] Patrón 011100000 -> 's' | Texto actual: 'kas'
+[03:56:07.156] Patrón 100000000 -> 'a' | Texto actual: 'kasa'
+[03:56:18.951] 
+[03:56:18.953] [Línea escrita]: kasa
+[03:56:24.973]   [Nube] Línea revisada vía LanguageTool
+[03:56:24.975]   [Palabra escrita] : kasa
+[03:56:24.976]   [Sugerencia ML]   : casa
+[03:56:24.977]   Enter = aceptar | Borrar = mantener original | Espacio = repetir
+[03:57:28.558] [Línea final]: kasa
+[03:57:28.560] 
+[03:57:37.160] [Guardado] 1 línea(s) en /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261205_035735.txt
+[03:59:24.153] [Nube] Revisión con BETO lista
+[04:04:35.975] Patrón 101000000 -> 'k' | Texto actual: 'k'
+[04:04:37.203] Patrón 100000000 -> 'a' | Texto actual: 'ka'
+[04:04:42.631] Patrón 011100000 -> 's' | Texto actual: 'kas'
+[04:04:44.371] Patrón 100000000 -> 'a' | Texto actual: 'kasa'
+[04:05:36.121] 
+[04:05:36.123] [Línea escrita]: kasa
+[04:05:42.842]   [Respaldo local] Sin acceso a la nube (<urlopen error [Errno 113] No route to host>); usando pyspellchecker
+[04:05:42.844]   [Palabra escrita] : kasa
+[04:05:42.847]   [Sugerencia ML]   : casa
+[04:05:42.850]   Enter = aceptar | Borrar = mantener original | Espacio = repetir
+[04:06:02.713] [Línea final]: casa
+[04:06:02.715] 
+[04:06:12.128] [Guardado] 1 línea(s) en /home/jbarrera04/Sistema-teclado-impresora-braille/puente/texto_braille_20261205_040612.txt
+[04:08:10.500] [Nube] Revisión con BETO lista
