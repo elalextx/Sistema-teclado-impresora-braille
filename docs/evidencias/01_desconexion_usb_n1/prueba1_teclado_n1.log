@@ -1,0 +1,11 @@
+[02:33:10.438] Corrector en la nube activo (Enter -> API LanguageTool; respaldo offline -> pyspellchecker).
+[02:33:10.441] Conectando al Arduino en /dev/ttyUSB0...
+[02:33:10.444] [MQTT] Conectado al broker
+[02:33:12.378] ¡Teclado Braille activo!
+[02:33:12.381] 
+[02:33:32.037] Patrón 101010000 -> 'o' | Texto actual: 'o'
+[02:33:42.893] Patrón 100000000 -> 'a' | Texto actual: 'oa'
+[02:33:45.657] Patrón 100000000 -> 'a' | Texto actual: 'oaa'
+[02:33:49.650] Patrón 101010000 -> 'o' | Texto actual: 'oaao'
+[02:35:05.344] Error de puerto serial (/dev/ttyUSB0): device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+[02:35:05.346] Revisa el puerto, los permisos (grupos dialout/uucp) y que el Monitor Serie esté cerrado.

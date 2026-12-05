@@ -1,0 +1,5 @@
+[02:30:52.718] micro/eq07/nodo/n1/estado {"nodo": "n1", "estado": "online"}
+[02:30:52.721] micro/eq07/nodo/n2/estado {"nodo": "n2", "estado": "online"}
+[02:32:13.294] micro/eq07/nodo/n1/estado {"nodo": "n1", "estado": "offline"}
+[02:33:10.438] micro/eq07/nodo/n1/estado {"nodo": "n1", "estado": "online"}
+[02:35:05.344] micro/eq07/nodo/n1/estado {"nodo": "n1", "estado": "offline"}
