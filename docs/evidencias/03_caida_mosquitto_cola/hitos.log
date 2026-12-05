@@ -1,0 +1,4 @@
+[03:31:46.348] DETENIENDO MOSQUITTO EN RPI
+[03:33:40.289] CONTENIDO DE COLA LOCAL DURANTE CAIDA:
+[03:34:14.436] REINICIANDO MOSQUITTO EN RPI
+ls: no se puede acceder a '/home/jbarrera04/Sistema-teclado-impresora-braille/puente/cola_mqtt.jsonl': No existe el fichero o el directorio

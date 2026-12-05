@@ -1,0 +1,7 @@
+{"nodo": "n1", "seq": 2, "ts": "2026-12-05T06:32:02Z", "lecturas": {"pulsaciones_total": 2, "intervalo_ms": 63471, "caracteres_linea": 1}}
+{"nodo": "n1", "seq": 3, "ts": "2026-12-05T06:32:04Z", "lecturas": {"pulsaciones_total": 3, "intervalo_ms": 2861, "caracteres_linea": 2}}
+{"nodo": "n1", "seq": 4, "ts": "2026-12-05T06:32:07Z", "lecturas": {"pulsaciones_total": 4, "intervalo_ms": 2260, "caracteres_linea": 3}}
+{"nodo": "n1", "seq": 5, "ts": "2026-12-05T06:32:13Z", "lecturas": {"pulsaciones_total": 5, "intervalo_ms": 6832, "caracteres_linea": 4}}
+{"nodo": "n1", "seq": 6, "ts": "2026-12-05T06:32:15Z", "lecturas": {"pulsaciones_total": 6, "intervalo_ms": 1226, "caracteres_linea": 5}}
+{"nodo": "n1", "seq": 7, "ts": "2026-12-05T06:32:17Z", "lecturas": {"pulsaciones_total": 7, "intervalo_ms": 2533, "caracteres_linea": 6}}
+{"nodo": "n1", "seq": 8, "ts": "2026-12-05T06:32:20Z", "lecturas": {"pulsaciones_total": 8, "intervalo_ms": 3216, "caracteres_linea": 7}}

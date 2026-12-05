@@ -1,0 +1,212 @@
+[
+    {
+        "nodo": "n1",
+        "seq": 8,
+        "ts": "2026-12-05T06:32:20Z",
+        "lecturas": {
+            "pulsaciones_total": 8,
+            "intervalo_ms": 3216,
+            "caracteres_linea": 7
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 7,
+        "ts": "2026-12-05T06:32:17Z",
+        "lecturas": {
+            "pulsaciones_total": 7,
+            "intervalo_ms": 2533,
+            "caracteres_linea": 6
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 6,
+        "ts": "2026-12-05T06:32:15Z",
+        "lecturas": {
+            "pulsaciones_total": 6,
+            "intervalo_ms": 1226,
+            "caracteres_linea": 5
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 5,
+        "ts": "2026-12-05T06:32:13Z",
+        "lecturas": {
+            "pulsaciones_total": 5,
+            "intervalo_ms": 6832,
+            "caracteres_linea": 4
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 4,
+        "ts": "2026-12-05T06:32:07Z",
+        "lecturas": {
+            "pulsaciones_total": 4,
+            "intervalo_ms": 2260,
+            "caracteres_linea": 3
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 3,
+        "ts": "2026-12-05T06:32:04Z",
+        "lecturas": {
+            "pulsaciones_total": 3,
+            "intervalo_ms": 2861,
+            "caracteres_linea": 2
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 2,
+        "ts": "2026-12-05T06:32:02Z",
+        "lecturas": {
+            "pulsaciones_total": 2,
+            "intervalo_ms": 63471,
+            "caracteres_linea": 1
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 1,
+        "ts": "2026-12-05T06:30:58Z",
+        "lecturas": {
+            "pulsaciones_total": 1,
+            "intervalo_ms": 145355,
+            "caracteres_linea": 0
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 4,
+        "ts": "2026-12-05T05:33:50Z",
+        "lecturas": {
+            "pulsaciones_total": 4,
+            "intervalo_ms": 3954,
+            "caracteres_linea": 3
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 3,
+        "ts": "2026-12-05T05:33:46Z",
+        "lecturas": {
+            "pulsaciones_total": 3,
+            "intervalo_ms": 2863,
+            "caracteres_linea": 2
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 2,
+        "ts": "2026-12-05T05:33:43Z",
+        "lecturas": {
+            "pulsaciones_total": 2,
+            "intervalo_ms": 10872,
+            "caracteres_linea": 1
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 1,
+        "ts": "2026-12-05T05:33:32Z",
+        "lecturas": {
+            "pulsaciones_total": 1,
+            "intervalo_ms": 21557,
+            "caracteres_linea": 0
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 208,
+        "ts": "2026-12-04T07:01:59Z",
+        "lecturas": {
+            "pulsaciones_total": 8,
+            "intervalo_ms": 1166,
+            "caracteres_linea": 8
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 207,
+        "ts": "2026-12-04T07:01:58Z",
+        "lecturas": {
+            "pulsaciones_total": 7,
+            "intervalo_ms": 112,
+            "caracteres_linea": 7
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 206,
+        "ts": "2026-12-04T07:01:57Z",
+        "lecturas": {
+            "pulsaciones_total": 6,
+            "intervalo_ms": 745,
+            "caracteres_linea": 6
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 205,
+        "ts": "2026-12-04T07:01:56Z",
+        "lecturas": {
+            "pulsaciones_total": 5,
+            "intervalo_ms": 736,
+            "caracteres_linea": 5
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 204,
+        "ts": "2026-12-04T07:01:55Z",
+        "lecturas": {
+            "pulsaciones_total": 4,
+            "intervalo_ms": 747,
+            "caracteres_linea": 4
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 203,
+        "ts": "2026-12-04T07:01:54Z",
+        "lecturas": {
+            "pulsaciones_total": 3,
+            "intervalo_ms": 1835,
+            "caracteres_linea": 3
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 202,
+        "ts": "2026-12-04T07:01:53Z",
+        "lecturas": {
+            "pulsaciones_total": 2,
+            "intervalo_ms": 1269,
+            "caracteres_linea": 2
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 201,
+        "ts": "2026-12-04T07:01:52Z",
+        "lecturas": {
+            "pulsaciones_total": 1,
+            "intervalo_ms": 2433,
+            "caracteres_linea": 1
+        }
+    },
+    {
+        "nodo": "n1",
+        "seq": 1,
+        "ts": "2026-12-04T07:00:00Z",
+        "lecturas": {
+            "pulsaciones_total": 1,
+            "intervalo_ms": 500,
+            "caracteres_linea": 0
+        }
+    }
+]

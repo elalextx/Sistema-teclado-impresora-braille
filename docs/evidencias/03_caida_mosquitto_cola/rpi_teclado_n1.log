@@ -1,0 +1,14 @@
+[03:28:33.291] Corrector en la nube activo (Enter -> API LanguageTool; respaldo offline -> pyspellchecker).
+[03:28:33.294] Conectando al Arduino en /dev/ttyUSB0...
+[03:28:33.296] [MQTT] Conectado al broker
+[03:28:35.441] ¡Teclado Braille activo!
+[03:28:35.444] 
+[03:30:58.805] Patrón 100000000 -> 'a' | Texto actual: 'a'
+[03:32:02.170] Patrón 100000000 -> 'a' | Texto actual: 'aa'
+[03:32:05.051] Patrón 101010000 -> 'o' | Texto actual: 'aao'
+[03:32:07.923] Patrón 011100000 -> 's' | Texto actual: 'aaos'
+[03:32:14.068] Patrón 011110000 -> 't' | Texto actual: 'aaost'
+[03:32:15.245] Patrón 100000000 -> 'a' | Texto actual: 'aaosta'
+[03:32:18.261] Patrón 101010000 -> 'o' | Texto actual: 'aaostao'
+[03:32:21.026] Patrón 100000000 -> 'a' | Texto actual: 'aaostaoa'
+[03:35:35.077] [MQTT] Conectado al broker
