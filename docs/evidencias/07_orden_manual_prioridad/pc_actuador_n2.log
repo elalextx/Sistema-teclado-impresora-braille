@@ -1,0 +1,4 @@
+[04:37:33.800] [MQTT] Nodo n2 conectado
+[04:37:33.802] [ACTUADOR] estado=libre (nodo n2 iniciado)
+[04:40:20.983] [ACTUADOR] estado=detenida (detenida por eq07-20261205T074020-2776)
+[04:40:21.026] [RECHAZADO] orden repetida (eq07-20261205T074020-2776)

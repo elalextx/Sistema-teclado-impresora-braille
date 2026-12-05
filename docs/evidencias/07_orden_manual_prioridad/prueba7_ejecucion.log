@@ -1,0 +1,103 @@
+[04:42:40.964] === 1. ESTADO TRAS ORDEN MANUAL (/api/estado) ===
+{"nodos":[{"nodo":"n1","estado":"online","cambio":"2026-12-05T07:37:15Z","ultima_lectura":"2026-12-05T07:24:40Z"},{"nodo":"n2","estado":"online","cambio":"2026-12-05T07:37:33Z","ultima_lectura":null}],"lider":{"maquina":"rpi","ts":"2026-12-05T07:42:37Z"},"actuadores":[{"actuador":"impresora","estado":"detenida","detalle":"detenida por eq07-20261205T074020-2776","ts":"2026-12-05T07:40:21Z"}],"ultima_decision":{"ts":"2026-12-05T07:28:02Z","accion":"imprimir","motivo":"texto corregido listo (1 línea(s))","resultado":"orden publicada"},"manual_activo_hasta":"2026-12-05T07:50:20Z"}
+
+[04:42:40.973] === 2. DISPARANDO WORKFLOW agente.yml EN GITHUB ACTIONS ===
+https://github.com/elalextx/Sistema-teclado-impresora-braille/actions/runs/47495414812
+[04:42:49.418] Run ID detectado: 47495414812 — esperando finalización...
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47495414812
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145597303138)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  * Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47495414812
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145597303138)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47495414812
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* decidir (ID 145597303138)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  * Ejecutar agente (reglas + sincronización Drive)
+  * Run actions/upload-artifact@v6
+  * Post Run actions/setup-python@v6
+  * Post Run actions/checkout@v5
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Agente en la nube · 47495414812
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+✓ decidir in 19s (ID 145597303138)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  ✓ Ejecutar agente (reglas + sincronización Drive)
+  ✓ Run actions/upload-artifact@v6
+  ✓ Post Run actions/setup-python@v6
+  ✓ Post Run actions/checkout@v5
+  ✓ Complete job
+✓ main Agente en la nube · 47495414812
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+✓ decidir in 19s (ID 145597303138)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-python@v6
+  ✓ Instalar dependencias mínimas
+  ✓ Ejecutar agente (reglas + sincronización Drive)
+  ✓ Run actions/upload-artifact@v6
+  ✓ Post Run actions/setup-python@v6
+  ✓ Post Run actions/checkout@v5
+  ✓ Complete job
+
+[04:43:09.732] === 3. DESCARGANDO ARTEFACTO decision-agente ===
+[04:43:12.195] decision.json: docs/evidencias/07_orden_manual_prioridad/artefacto/decision.json
+{
+  "id": "eq07-20261205T0742",
+  "ts": "2026-12-05T07:42:54Z",
+  "actuador": "impresora",
+  "origen": "agente",
+  "expira": "2026-12-05T07:43:54Z",
+  "accion": "imprimir",
+  "archivo": "texto_braille_02a68f9d9195_corregido.txt",
+  "motivo": "texto corregido listo (1 línea(s))",
+  "modo": "reglas (fallback LLM)"
+}
+
+
+[04:43:12.203] === 4. INTENTANDO PUBLICAR DECISIÓN DEL AGENTE (DEBE BLOQUEARSE) ===
+[AGENTE] bloqueada por orden manual hasta 2026-12-05T07:50:20Z
+[MQTT] Decisión registrada en micro/eq07/agente/decision (bloqueada por orden manual hasta 2026-12-05T07:50:20Z)
+
+[04:43:16.332] === 5. ESTADO FINAL EN BACKEND (/api/estado) ===
+{"nodos":[{"nodo":"n1","estado":"online","cambio":"2026-12-05T07:37:15Z","ultima_lectura":"2026-12-05T07:24:40Z"},{"nodo":"n2","estado":"online","cambio":"2026-12-05T07:37:33Z","ultima_lectura":null}],"lider":{"maquina":"rpi","ts":"2026-12-05T07:43:12Z"},"actuadores":[{"actuador":"impresora","estado":"detenida","detalle":"detenida por eq07-20261205T074020-2776","ts":"2026-12-05T07:40:21Z"}],"ultima_decision":{"ts":"2026-12-05T07:42:54Z","accion":"imprimir","motivo":"texto corregido listo (1 línea(s))","resultado":"bloqueada por orden manual hasta 2026-12-05T07:50:20Z"},"manual_activo_hasta":"2026-12-05T07:50:20Z"}
