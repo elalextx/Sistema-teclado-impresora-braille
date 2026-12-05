@@ -2,6 +2,12 @@
 
 Teclado Braille de 9 pulsadores con corrección contextual en la nube (BETO), arquitectura IoT redundante (Raspberry Pi + PC) sobre MQTT y SSH, backend FastAPI con SQLite, panel web en tiempo real y agente basado en reglas con registro en Google Drive.
 
+## Enlaces
+- **Carpeta de Google Drive del agente (`Agente_eq07/`):** [Abrir carpeta](https://drive.google.com/drive/folders/1gfZUWK8JI7bGWRauV0Ad4e400gQL6wbG?usp=sharing). Contiene `politicas.json`, `agente.md`, `decision.json`, `memoria.jsonl` y la subcarpeta `informes/`, sincronizados desde `agente/` mediante Apps Script.
+- **Ficha del proyecto:** [`docs/ficha.md`](docs/ficha.md)
+- **Arquitectura:** [`docs/arquitectura.md`](docs/arquitectura.md) · **Seguridad SSH:** [`docs/ssh.md`](docs/ssh.md)
+
+
 ## Arquitectura
 Ver diagrama completo en [`docs/arquitectura.md`](docs/arquitectura.md) y detalle de seguridad SSH en [`docs/ssh.md`](docs/ssh.md).
 
@@ -41,3 +47,6 @@ Todas las claves se guardan localmente en `.env` (ignorado por Git) y en **GitHu
 
 ## Uso de herramientas de IA
 Se utilizaron asistentes de IA (Claude y Gemini) como apoyo para el diseño de la arquitectura distribuida, configuración de SSH/Mosquitto, refactorización del firmware a `millis()` y generación de pruebas unitarias. Todo el código fue revisado, probado en hardware/red real y comprendido por el equipo.
+
+## Enlaces
+- **Carpeta de Google Drive del agente:** [Abrir carpeta](https://drive.google.com/drive/folders/1gfZUWK8JI7bGWRauV0Ad4e400gQL6wbG?usp=sharing)
