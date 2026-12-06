@@ -69,7 +69,7 @@ def main():
     except ValueError as e:
         sys.exit(f"[RECHAZADO] {e}")
 
-    equipo = os.environ.get("MQTT_EQUIPO", "eq07")
+    equipo = os.environ.get("MQTT_EQUIPO", "eq05")
     host = os.environ.get("MQTT_HOST", "127.0.0.1")
     puerto = int(os.environ.get("MQTT_PUERTO", "1883"))
     backend_url = os.environ.get("BACKEND_URL", "http://127.0.0.1:8000")

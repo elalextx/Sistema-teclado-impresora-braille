@@ -1,4 +1,4 @@
-# Agente · Teclado e Impresora Braille (eq07)
+# Agente · Teclado e Impresora Braille (eq05)
 
 ## Proyecto
 Teclado Braille de 9 pulsadores (Arduino n1 + Raspberry Pi) con corrección contextual en la nube (BETO) e impresora Braille de baja tensión (Arduino n2 + PC).

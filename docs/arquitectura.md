@@ -1,11 +1,11 @@
-# Arquitectura implementada · Equipo eq07
+# Arquitectura implementada · Equipo eq05
 
 ```mermaid
 flowchart TB
   subgraph Nube["Nube (planes gratuitos · solo conexiones salientes)"]
     HF["Hugging Face (privado)\nelAlexTx/braille-texto"]
     GHA["GitHub Actions\n1) pruebas.yml\n2) beto.yml (BETO)\n3) agente.yml (Reglas)"]
-    GD["Google Drive\nAgente_eq07/\n(politicas, memoria, informes)"]
+    GD["Google Drive\nAgente_eq05/\n(politicas, memoria, informes)"]
     HF <--> GHA
     GHA -->|Apps Script| GD
   end
@@ -19,7 +19,7 @@ flowchart TB
 
     A1 -->|USB| RPI
     A2 <-->|USB / MQTT| PC
-    PC <-->|"Túnel autossh -L 1884:127.0.0.1:1883\nBridge micro/eq07/#"| RPI
+    PC <-->|"Túnel autossh -L 1884:127.0.0.1:1883\nBridge micro/eq05/#"| RPI
     DASH <--> RPI
     DASH <--> PC
   end

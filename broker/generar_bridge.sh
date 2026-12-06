@@ -7,7 +7,7 @@ set -a; source "$RAIZ/.env"; set +a
 
 HOST_REMOTO="${1:-127.0.0.1}"
 PUERTO_REMOTO="${2:-1884}"
-EQUIPO="${MQTT_EQUIPO:-eq07}"
+EQUIPO="${MQTT_EQUIPO:-eq05}"
 
 cat > "$RAIZ/broker/mosquitto_bridge.conf" << CONF
 listener 1883 127.0.0.1

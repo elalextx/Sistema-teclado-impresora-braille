@@ -36,7 +36,7 @@ def leer_env():
 class PuenteActuador:
     def __init__(self, puerto_serie=None, timeout_seguro=60):
         leer_env()
-        self.equipo = os.environ.get("MQTT_EQUIPO", "eq07")
+        self.equipo = os.environ.get("MQTT_EQUIPO", "eq05")
         self.host = os.environ.get("MQTT_HOST", "127.0.0.1")
         self.puerto_mqtt = int(os.environ.get("MQTT_PUERTO", "1883"))
         self.timeout_seguro = timeout_seguro

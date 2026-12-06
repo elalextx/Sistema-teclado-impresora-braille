@@ -182,7 +182,7 @@ def main():
     args = ap.parse_args()
 
     leer_env()
-    equipo = os.environ.get("MQTT_EQUIPO", "eq07")
+    equipo = os.environ.get("MQTT_EQUIPO", "eq05")
     politicas = json.loads((AQUI / "politicas.json").read_text(encoding="utf-8"))
     ruta_memoria = AQUI / "memoria.jsonl"
     memoria = cargar_memoria(ruta_memoria)

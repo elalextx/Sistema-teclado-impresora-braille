@@ -40,7 +40,7 @@ def _leer_env():
 
 
 _leer_env()
-EQUIPO = os.environ.get("MQTT_EQUIPO", "eq07")
+EQUIPO = os.environ.get("MQTT_EQUIPO", "eq05")
 HOST = os.environ.get("MQTT_HOST", "127.0.0.1")
 PUERTO = int(os.environ.get("MQTT_PUERTO", "1883"))
 rechazados = 0

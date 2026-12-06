@@ -44,7 +44,7 @@ class GestorLider:
         leer_env()
         self.maquina = maquina
         self.prioridad = prioridad
-        self.equipo = os.environ.get("MQTT_EQUIPO", "eq07")
+        self.equipo = os.environ.get("MQTT_EQUIPO", "eq05")
         self.host = os.environ.get("MQTT_HOST", "127.0.0.1")
         self.puerto = int(os.environ.get("MQTT_PUERTO", "1883"))
         self.topico = f"micro/{self.equipo}/cluster/lider"

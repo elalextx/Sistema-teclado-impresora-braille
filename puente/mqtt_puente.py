@@ -31,7 +31,7 @@ class PuenteMQTT:
     def __init__(self, nodo="n1"):
         _leer_env()
         self.nodo = nodo
-        self.equipo = os.environ.get("MQTT_EQUIPO", "eq07")
+        self.equipo = os.environ.get("MQTT_EQUIPO", "eq05")
         self.host = os.environ.get("MQTT_HOST", "127.0.0.1")
         self.puerto = int(os.environ.get("MQTT_PUERTO", "1883"))
         self.base = f"micro/{self.equipo}/nodo/{nodo}"

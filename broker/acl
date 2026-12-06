@@ -1,25 +1,25 @@
 # nodo: publica telemetría y estado, lee las órdenes de su actuador y el latido del líder
 user nodo
-topic write micro/eq07/nodo/+/telemetria
-topic write micro/eq07/nodo/+/estado
-topic read micro/eq07/actuador/+/cmd
-topic write micro/eq07/actuador/+/estado
-topic read micro/eq07/cluster/lider
+topic write micro/eq05/nodo/+/telemetria
+topic write micro/eq05/nodo/+/estado
+topic read micro/eq05/actuador/+/cmd
+topic write micro/eq05/actuador/+/estado
+topic read micro/eq05/cluster/lider
 
 # backend: lee todo y publica órdenes manuales
 user backend
-topic read micro/eq07/#
-topic write micro/eq07/actuador/+/cmd
+topic read micro/eq05/#
+topic write micro/eq05/actuador/+/cmd
 
 # agente: solo publica en cmd y en decision
 user agente
-topic write micro/eq07/actuador/+/cmd
-topic write micro/eq07/agente/decision
+topic write micro/eq05/actuador/+/cmd
+topic write micro/eq05/agente/decision
 
 # lider: publica y lee el latido del clúster
 user lider
-topic readwrite micro/eq07/cluster/lider
+topic readwrite micro/eq05/cluster/lider
 
 # bridge: replica todo el árbol del equipo entre Raspberry y PC
 user bridge
-topic readwrite micro/eq07/#
+topic readwrite micro/eq05/#
