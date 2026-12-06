@@ -478,27 +478,42 @@ def escuchar_teclado_braille():
 
             ahora = time.monotonic()
             pulsaciones += 1
-            puente_mqtt.publicar_telemetria({
-                "pulsaciones_total": pulsaciones,
-                "intervalo_ms": int((ahora - t_anterior) * 1000),
-                "caracteres_linea": len(texto),
-            })
+            intervalo_ms = int((ahora - t_anterior) * 1000)
             t_anterior = ahora
 
+            def enviar_estado(tecla_txt, texto_mostrar, palabra_mostrar, incluir_intervalo=True):
+                payload = {
+                    "pulsaciones_total": pulsaciones,
+                    "caracteres_linea": len(texto_mostrar),
+                    "patron": linea[:16],
+                    "tecla": tecla_txt[:32],
+                    "palabra": palabra_mostrar[-200:],
+                    "texto_actual": texto_mostrar[-1000:],
+                }
+                if incluir_intervalo:
+                    payload["intervalo_ms"] = intervalo_ms
+                puente_mqtt.publicar_telemetria(payload)
+
             if accion == "ESPACIO":
+                palabra_hablar = palabra
                 if palabra:
                     print(f"[Palabra]: {palabra}")
-                    hablar(palabra)
                     palabra = ""
                 if texto and not texto.endswith(" "):
                     texto += " "
                 print(f"Texto actual: '{texto}'")
+                enviar_estado("ESPACIO", texto, palabra)
+                if palabra_hablar:
+                    hablar(palabra_hablar)
 
             elif accion == "ENTER":
                 original = texto.strip()
                 palabra = ""
+                enviar_estado("ENTER", original, "")
                 if original:
-                    lineas_finales.append(revisar_linea(arduino, corrector, original))
+                    final = revisar_linea(arduino, corrector, original)
+                    lineas_finales.append(final)
+                    enviar_estado("CONFIRMADA", final, "", incluir_intervalo=False)
                 else:
                     hablar("Línea vacía")
                 texto = ""
@@ -507,6 +522,7 @@ def escuchar_teclado_braille():
                 pendiente = texto.strip()
                 palabra = ""
                 texto = ""
+                enviar_estado("FINALIZAR", pendiente or " | ".join(lineas_finales), "")
                 # Si quedó una línea sin cerrar con Enter, también se revisa y se incluye
                 if pendiente:
                     lineas_finales.append(revisar_linea(arduino, corrector, pendiente))
@@ -515,9 +531,11 @@ def escuchar_teclado_braille():
                     hablar("No hay texto para guardar")
                 else:
                     try:
+                        resumen_guardado = " | ".join(lineas_finales)
                         ruta = guardar_texto(lineas_finales)
                         n = len(lineas_finales)
                         print(f"[Guardado] {n} línea(s) en {ruta}")
+                        enviar_estado("GUARDADO", resumen_guardado, "", incluir_intervalo=False)
                         hablar(f"Texto guardado. {n} línea" + ("" if n == 1 else "s"))
                         threading.Thread(target=revisar_en_nube, args=(ruta,), daemon=True).start()
                         lineas_finales = []  # el siguiente texto empieza de cero
@@ -526,18 +544,19 @@ def escuchar_teclado_braille():
                         hablar("No se pudo guardar el archivo")
 
             elif accion == "BORRAR":
-                if texto:
+                habia_texto = bool(texto)
+                if habia_texto:
                     texto = texto[:-1]
                     palabra = texto.split(" ")[-1]  # recupera la palabra en curso
                     print(f"[Borrado] Texto actual: '{texto}'")
-                    hablar("borrado")
-                else:
-                    hablar("nada que borrar")
+                enviar_estado("BORRAR", texto, palabra)
+                hablar("borrado" if habia_texto else "nada que borrar")
 
             else:  # letra normal
                 texto += accion
                 palabra += accion
                 print(f"Patrón {linea} -> '{accion}' | Texto actual: '{texto}'")
+                enviar_estado(accion, texto, palabra)
                 hablar(accion)
 
     except serial.SerialException as e:

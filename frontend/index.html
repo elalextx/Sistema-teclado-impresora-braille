@@ -26,6 +26,8 @@ input,select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px s
 button{cursor:pointer;font-weight:600}
 button:hover{border-color:var(--linea)}
 .suave{color:var(--suave);font-size:.9rem;margin:8px 0 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.braille-texto{margin:10px 0 0;padding:10px 12px;border-radius:8px;border:1px solid var(--borde);background:var(--fondo);font-size:1.15rem;font-weight:600;min-height:44px;word-break:break-word}
 </style>
 </head>
 <body>
@@ -44,6 +46,16 @@ button:hover{border-color:var(--linea)}
       <thead><tr><th>Componente</th><th>Estado</th><th>Última actividad / detalle (UTC)</th></tr></thead>
       <tbody id="nodos"></tbody>
     </table></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Escritura en vivo · teclado Braille (n1)</h2>
+    <div class="fila">
+      <span class="chip mono" id="vivo-patron">Patrón: —</span>
+      <span class="chip" id="vivo-tecla">Tecla: —</span>
+      <span class="chip" id="vivo-palabra">Palabra: —</span>
+    </div>
+    <p id="vivo-texto" class="braille-texto">Esperando pulsaciones del teclado…</p>
   </div>
 
   <div class="tarjeta">
@@ -73,7 +85,7 @@ button:hover{border-color:var(--linea)}
   <div class="tarjeta">
     <h2>Últimas lecturas</h2>
     <div class="tabla"><table>
-      <thead><tr><th>Hora (UTC)</th><th>Nodo</th><th>Seq</th><th>Pulsaciones</th><th>Intervalo ms</th><th>Caracteres</th></tr></thead>
+      <thead><tr><th>Hora (UTC)</th><th>Nodo</th><th>Seq</th><th>Patrón</th><th>Tecla</th><th>Texto</th><th>Intervalo ms</th></tr></thead>
       <tbody id="lecturas"></tbody>
     </table></div>
   </div>
@@ -175,13 +187,25 @@ function pintar(f) {
     tdec.appendChild(tr);
   });
 
+  const ultimaTecla = [...f.lecturas].reverse().find(
+    l => l.lecturas && (l.lecturas.patron || l.lecturas.tecla || l.lecturas.texto_actual !== undefined)
+  );
+  if (ultimaTecla) {
+    const d = ultimaTecla.lecturas;
+    $('vivo-patron').textContent = 'Patrón: ' + (d.patron || '—');
+    $('vivo-tecla').textContent = 'Tecla: ' + (d.tecla || '—');
+    $('vivo-palabra').textContent = 'Palabra: ' + (d.palabra ? d.palabra : '—');
+    $('vivo-texto').textContent = d.texto_actual ? d.texto_actual : '(vacío)';
+  }
+
   const tb = $('lecturas'); tb.replaceChildren();
   f.lecturas.slice(-10).reverse().forEach(l => {
     const tr = document.createElement('tr');
     celda(tr, l.ts); celda(tr, l.nodo); celda(tr, l.seq);
-    celda(tr, l.lecturas.pulsaciones_total ?? '—');
+    celda(tr, l.lecturas.patron ?? '—', 'mono');
+    celda(tr, l.lecturas.tecla ?? '—');
+    celda(tr, l.lecturas.texto_actual ?? '—');
     celda(tr, l.lecturas.intervalo_ms ?? '—');
-    celda(tr, l.lecturas.caracteres_linea ?? '—');
     tb.appendChild(tr);
   });
 

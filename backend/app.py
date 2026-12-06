@@ -23,6 +23,12 @@ LIMITES = {
     "intervalo_ms": (0, 86_400_000),
     "caracteres_linea": (0, 10_000),
 }
+CAMPOS_TEXTO = {
+    "patron": 16,
+    "tecla": 32,
+    "palabra": 200,
+    "texto_actual": 1000,
+}
 ESTADOS_VALIDOS = {"online", "offline"}
 ESTADOS_ACTUADOR = {"libre", "imprimiendo", "detenida", "seguro"}
 ACTUADORES = {"impresora"}
@@ -115,13 +121,17 @@ def validar_telemetria(d, nodo_topico):
     if not isinstance(lecturas, dict) or not lecturas:
         raise ValueError("lecturas inválidas")
     for clave, valor in lecturas.items():
-        if clave not in LIMITES:
+        if clave in LIMITES:
+            if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+                raise ValueError(f"{clave} no es numérica")
+            minimo, maximo = LIMITES[clave]
+            if not minimo <= valor <= maximo:
+                raise ValueError(f"{clave} fuera de rango")
+        elif clave in CAMPOS_TEXTO:
+            if not isinstance(valor, str) or len(valor) > CAMPOS_TEXTO[clave]:
+                raise ValueError(f"{clave} de texto inválido")
+        else:
             raise ValueError(f"variable desconocida: {clave}")
-        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-            raise ValueError(f"{clave} no es numérica")
-        minimo, maximo = LIMITES[clave]
-        if not minimo <= valor <= maximo:
-            raise ValueError(f"{clave} fuera de rango")
 
 
 def manual_activo_hasta():
