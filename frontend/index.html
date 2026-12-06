@@ -192,10 +192,13 @@ function pintar(f) {
   );
   if (ultimaTecla) {
     const d = ultimaTecla.lecturas;
-    $('vivo-patron').textContent = 'Patrón: ' + (d.patron || '—');
+    const finalizado = d.tecla === 'GUARDADO' || d.tecla === 'FINALIZAR';
+    $('vivo-patron').textContent = 'Patrón: ' + (finalizado ? '—' : (d.patron || '—'));
     $('vivo-tecla').textContent = 'Tecla: ' + (d.tecla || '—');
-    $('vivo-palabra').textContent = 'Palabra: ' + (d.palabra ? d.palabra : '—');
-    $('vivo-texto').textContent = d.texto_actual ? d.texto_actual : '(vacío)';
+    $('vivo-palabra').textContent = 'Palabra: ' + (finalizado ? '—' : (d.palabra || '—'));
+    $('vivo-texto').textContent = finalizado
+      ? 'Texto guardado · esperando nuevas pulsaciones…'
+      : (d.texto_actual ? d.texto_actual : '(vacío)');
   }
 
   const tb = $('lecturas'); tb.replaceChildren();
