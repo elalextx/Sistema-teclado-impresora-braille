@@ -1,5 +1,7 @@
 # Evidencias de validación del sistema distribuido Braille
 
+> **Nota:** Las 7 pruebas documentadas el `2026-12-05` se ejecutaron inicialmente bajo el identificador base `eq07`; posteriormente el sistema completo (código, ACL, bridge, `.env` y carpeta de Drive) se migró a `eq05` (Grupo 5) y se validó el tráfico bajo `micro/eq05/#`.
+
 Resultados de las 7 pruebas ejecutadas el `2026-12-05` sobre el clúster distribuido (Raspberry Pi `n1` líder prioridad 1 + PC `n2` respaldo prioridad 2, puente MQTT sobre túnel SSH `autossh`, nube BETO/Hugging Face, agente en GitHub Actions y sincronización con Google Drive).
 
 | # | Prueba | Carpeta | Métrica / resultado clave | Estado |
